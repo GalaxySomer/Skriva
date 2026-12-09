@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "app": "Skriva",
- "version": "2.7.0",
+ "version": "2.7.1",
  "date": "2026-12-09",
  "repo": "GalaxySomer/Skriva",
  "branch": "main",
@@ -102,9 +102,9 @@
    "desc": "PDFs ansehen, markieren, kommentieren und bearbeiten, PDF daneben (Split-Screen).",
    "deps": [],
    "required": false,
-   "version": "1.0.4",
-   "size": 51209,
-   "hash": "454ee4e4fd712c2e05a7bbd8cea4ca1950d2cbf684337ea51be5795e2e98067c"
+   "version": "1.0.5",
+   "size": 52561,
+   "hash": "c5b4406be4a680514793b0c2bfb2ddaa8d359cb725febfd96e04fccc31b5f607"
   },
   {
    "id": "lexikon",
@@ -710,8 +710,8 @@
    "path": "features/pdf/js/430-pdf-daneben.js",
    "feature": "pdf",
    "type": "js",
-   "size": 18432,
-   "sha256": "8ae49da2c68c42d8e1e361fbed0ccd1ec32e25b3d8ac359ece2017118d41b0fe"
+   "size": 19784,
+   "sha256": "c7ee41c14d731ce115dd40afdde171239d1d5d52a3880b845d1df2d9bcf311af"
   },
   {
    "path": "features/lexikon/js/440-formelsammlung-lexikon.js",

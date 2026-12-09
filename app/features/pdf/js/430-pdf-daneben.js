@@ -36,6 +36,9 @@ const PdfSplit = (() => {
       sel.appendChild(g);
     };
     group("📕 PDFs", pdfs); group("📒 Mitschriften", ns, true);
+    // Librario daneben (HUB ab 2.10.0): der Browser kommt als Spalte rechts, diese Ansicht kommt beim Schließen zurück
+    const web = webInfo();
+    if (web.can) { const g = document.createElement("optgroup"); g.label = "🌐 Internet"; const o = document.createElement("option"); o.value = "__web"; o.textContent = web.name + " (Browser) daneben"; g.appendChild(o); sel.appendChild(g); }
     const cur = D ? D.path : N ? N.path : null;
     sel.value = cur ? JSON.stringify(cur) : "";
   }
@@ -51,6 +54,16 @@ const PdfSplit = (() => {
     if (!on) lsSet(KEY() + "-open", ""); else lsSet(KEY() + "-open", "1");
     dispatchEvent(new Event("resize"));
   }
+  /* Librario daneben: solange der Browser rechts offen ist, macht diese Spalte Platz und kommt danach wieder */
+  function webInfo() { try { return window.hubSide && typeof window.hubSide.info === "function" ? window.hubSide.info() : { can: false }; } catch (e) { return { can: false }; } }
+  function openWeb() { window.hubSide.open().then(r => { if (r && r.error) alert(r.error); }); }
+  let hidByWeb = false;
+  addEventListener("hub-side", e => {
+    const b = document.body;
+    if (e.detail === "open") { hidByWeb = b.classList.contains("split-open"); if (hidByWeb) { b.classList.remove("split-open"); $("btnSplit").classList.remove("on"); } }
+    else if (hidByWeb) { hidByWeb = false; b.classList.add("split-open"); $("btnSplit").classList.add("on"); }
+    dispatchEvent(new Event("resize"));
+  });
   function show() { setOpen(true); fillPicker(); if (!D && !N) { setNoteMode(false); box.innerHTML = '<div class="sp-empty">Wähle oben eine PDF oder eine Mitschrift aus. Du kannst sie auch im Explorer mit ◫ oder im PDF-Editor mit „◫ Daneben“ hierher holen.</div>'; syncBar(); } }
   function close() { setOpen(false); }
   function toggle() { document.body.classList.contains("split-open") ? close() : show(); }
@@ -295,7 +308,11 @@ const PdfSplit = (() => {
   /* --- Knöpfe --- */
   $("btnSplit").onclick = toggle;
   $("spClose").onclick = close;
-  $("spFile").onchange = () => { const v = $("spFile").value; if (v) open(JSON.parse(v), 1, 0); };
+  $("spFile").onchange = () => {
+    const v = $("spFile").value;
+    if (v === "__web") { const cur = D ? D.path : N ? N.path : null; $("spFile").value = cur ? JSON.stringify(cur) : ""; openWeb(); return; }
+    if (v) open(JSON.parse(v), 1, 0);
+  };
   const spGo = () => { delete $("spPage").dataset.typing; gotoPage(+$("spPage").value); };
   $("spPage").addEventListener("input", () => { $("spPage").dataset.typing = "1"; });
   $("spPage").addEventListener("change", spGo);
