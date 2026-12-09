@@ -64,3 +64,18 @@
 .code-out .o-dbg .o-fix code { background: rgba(126,231,135,.15); color: #7ee787; padding: 1px 6px; border-radius: 5px; font-family: ui-monospace, Consolas, monospace; }
 .code-out .o-dbg .o-fix button { margin-left: 6px; padding: 1px 10px; font-size: 12px; border-radius: 99px; border: 1px solid #7ee787; background: none; color: #7ee787; cursor: pointer; }
 .code-out .o-dbg .o-fix button:disabled { opacity: .5; cursor: default; }
+
+/* ---------- Geteilter Python-Block (durch Texte aus Codia): sieht aus und läuft wie ein Block ---------- */
+.block.cg { margin: 0; border-radius: 0; border: 1px solid #ddd6ff; border-top-color: transparent; border-bottom-color: transparent; background: #faf9ff; padding-left: 14px; }
+.block.cg::after { content: ""; position: absolute; left: -1px; top: -1px; bottom: -1px; width: 4px; background: #7c5cff; pointer-events: none; z-index: 2; }
+.block.cg.cg-first::after { border-top-left-radius: 10px; } .block.cg.cg-last::after { border-bottom-left-radius: 10px; }
+.block.cg:hover, .block.cg.focused { border-left-color: #ddd6ff; border-right-color: #ddd6ff; }
+.block.cg.cg-first { margin-top: 10px; border-top-color: #ddd6ff; border-radius: 10px 10px 0 0; }
+.block.cg.cg-last { margin-bottom: 10px; border-bottom-color: #ddd6ff; border-radius: 0 0 10px 10px; }
+.block.cg.cg-first.cg-last { border-radius: 10px; }
+.block.cg + .block.cg { padding-top: 2px; }
+.cg-lead .code-lang::after { content: " · ein Programm mit Texten"; font-weight: 500; color: #7c5cff; }
+.cg-follow .code-head { display: none; }
+.block.cg.text-block { background: #f3f0ff; }
+.block.cg.text-block .text-content { padding-left: 2px; }
+@media print { .block.cg { background: none; } }

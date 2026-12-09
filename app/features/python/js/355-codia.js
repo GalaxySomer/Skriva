@@ -23,24 +23,25 @@ const CodiaLink = (() => {
   const noteTitle = () => current ? (current.titel || (current.path ? baseOf(current.path).replace(/\.[^.]+$/, "") : "") || "Mitschrift") : "";
   function blockName(el) {
     const src = el._getData().src || "";
-    const c = /^\s*#\s*(.+)$/m.exec(src.split("\n").find(l => l.trim()) || "");
+    const c = /^\s*#(?!⟦)\s*(.+)$/m.exec(src.split("\n").find(l => l.trim()) || "");
     if (c) return c[1].trim().slice(0, 40);
     const all = [...(el.parentNode || blocksEl).children].filter(x => x.classList.contains("code-block"));
     return "Python-Block " + (all.indexOf(el) + 1);
   }
   async function open(el, extra) {
+    el = CodeGroup.leader(el);   // geteilter Block: immer das ganze Programm mit den Texten
     if (!el.isConnected) return;
-    const data = el._getData();
+    const prog = CodeGroup.full(el);
     const pdf = await PdfShare.payload(null);   // PDF daneben geht mit nach Codia, an derselben Stelle
     if (!el._codiaKey) el._codiaKey = Math.random().toString(36).slice(2, 10);   // derselbe Block nochmal: Codia springt zum offenen Tab
-    const r = await L.edit("codia", { block: { type: "code", lang: "python", src: data.src || "" }, name: blockName(el), note: noteTitle(), data: Object.assign({ files: FileBlocks.collect(el).sent, pdf, key: el._codiaKey }, extra || {}) });
+    const r = await L.edit("codia", { block: Object.assign({ type: "code", lang: "python", src: prog.src || "" }, CodeGroup.grouped(el) ? { texts: prog.texts } : {}), name: blockName(el), note: noteTitle(), data: Object.assign({ files: FileBlocks.collect(el).sent, pdf, key: el._codiaKey }, extra || {}) });
     if (!r || !r.ok) {
       if (r && r.error) alert(r.error === "Unbekannter Auftrag." ? "Codia gibt es ab dem HUB 2.5.0. Bitte den HUB aktualisieren, dann lässt sich Codia dort installieren." : r.error);
       return r;
     }
     for (const [id, j] of jobs) if (j.el === el) jobs.delete(id);   // alte Verbindung dieses Blocks ersetzen
     const j = { el, path: current && current.path, index: [...el.parentNode.children].indexOf(el), job: r.job, pdfPath: pdf && pdf.key };
-    j.send = wait(() => { if (j.el.isConnected && !j.applying) L.update(r.job, { block: { src: j.el._getData().src } }); }, 150);
+    j.send = wait(() => { if (j.el.isConnected && !j.applying) { const f = CodeGroup.full(j.el); L.update(r.job, { block: Object.assign({ src: f.src }, CodeGroup.grouped(j.el) || j.hadTexts ? { texts: f.texts } : {}) }); } }, 150);
     j.sendFiles = wait(() => { if (j.el.isConnected) L.update(r.job, { files: FileBlocks.collect(j.el).sent }); }, 300);
     jobs.set(r.job, j);
     el.classList.add("codia-linked");
@@ -58,7 +59,12 @@ const CodiaLink = (() => {
       if (!cand || !cand.classList.contains("code-block")) return;
       j.el = el = cand; el.classList.add("codia-linked"); if (live) el._codia = () => j.send();
     }
-    if (typeof r.block.src === "string") { j.applying = true; el._setSrc(r.block.src); j.applying = false; }
+    if (typeof r.block.src === "string") {
+      j.applying = true;
+      try { el = CodeGroup.apply(el, r.block.src, r.block.texts) || el; } finally { j.applying = false; }
+      if (el !== j.el) { j.el = el; el.classList.add("codia-linked"); if (live) el._codia = () => j.send(); }
+      j.hadTexts = CodeGroup.grouped(el);
+    }
     if (r.block.flow && typeof r.block.flow === "object" && el._setFlow) { el._setFlow(r.block.flow); el.querySelector(".code-flow").scrollIntoView({ behavior: "smooth", block: "nearest" }); }
     if (r.block.files && typeof r.block.files === "object") FileBlocks.apply(el, r.block.filesBase || {}, r.block.files);
     // Ergebnis eines Laufs, den Skriva angestoßen hat (Code konnte im Browser nicht laufen)
@@ -105,10 +111,12 @@ const CodiaLink = (() => {
     return null;
   }
   async function run(el, done) {
+    el = CodeGroup.leader(el);
     let j = [...jobs.values()].find(x => x.el === el && !x.gone);
     if (j) {
       j.onRun = done;
-      const u = await L.update(j.job, { block: { src: el._getData().src }, run: true });
+      const f = CodeGroup.full(el);
+      const u = await L.update(j.job, { block: { src: f.src, texts: f.texts }, run: true });
       if (u && u.ok) return;
       jobs.delete(j.job);
     }
@@ -132,7 +140,7 @@ const CodiaLink = (() => {
   const bus = window.hubBus && typeof window.hubBus.request === "function" ? window.hubBus : null;
   const canFlow = () => !!(bus && has());
   async function flow(el) {
-    const r = await bus.request("codia", "codia/flow", { src: el._getData().src || "", name: blockName(el) }, { launch: true, timeout: 120000 });
+    const r = await bus.request("codia", "codia/flow", { src: CodeGroup.full(el).src || "", name: blockName(el) }, { launch: true, timeout: 120000 });
     if (!r || !r.ok) throw new Error((r && r.error) || "Codia hat nicht geantwortet.");
     return r.data;
   }

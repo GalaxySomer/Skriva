@@ -100,7 +100,7 @@ function makeCodeBlock(data) {
   copy.textContent = "Kopieren";
   copy.className = "no-print";
   copy.addEventListener("mousedown", e => e.preventDefault());
-  copy.onclick = async () => { try { await navigator.clipboard.writeText(ta.value); copy.textContent = "Kopiert ✓"; setTimeout(() => { copy.textContent = "Kopieren"; }, 1200); } catch (e) { ta.select(); } };
+  copy.onclick = async () => { try { await navigator.clipboard.writeText(CodeGroup.plain(el)); copy.textContent = "Kopiert ✓"; setTimeout(() => { copy.textContent = "Kopieren"; }, 1200); } catch (e) { ta.select(); } };
   head.appendChild(copy);
   const scroll = document.createElement("div");
   scroll.className = "code-scroll";
@@ -126,8 +126,8 @@ function makeCodeBlock(data) {
 
   function paint() {
     pre.innerHTML = Py.highlight(ta.value) + "\n";
-    const n = ta.value.split("\n").length;
-    if (gutter.childElementCount !== n) gutter.textContent = Array.from({ length: n }, (_, i) => i + 1).join("\n");
+    const n = ta.value.split("\n").length, off = el._lineOff || 0;   // Teil eines geteilten Blocks: Zeilen zählen weiter
+    if (gutter._n !== n || gutter._off !== off) { gutter._n = n; gutter._off = off; gutter.textContent = Array.from({ length: n }, (_, i) => i + 1 + off).join("\n"); }
   }
   let chW = 0;
   function caretXY() {
@@ -253,18 +253,18 @@ function makeCodeBlock(data) {
     const t = document.createElement("b");
     t.textContent = "⚑ " + PyErr.de(a.type) + " · Zeile " + a.line + (a.col != null ? ", Zeichen " + (a.col + 1) + (a.end - a.col > 1 ? "–" + a.end : "") : "");
     d.appendChild(t);
-    const car = PyErr.caret(ta.value, a);
+    const car = PyErr.caret(prog(), a);
     if (car) { const p = document.createElement("pre"); p.textContent = car; d.appendChild(p); }
     if (a.hint) d.appendChild(Object.assign(document.createElement("div"), { textContent: a.hint }));
     if (a.fix) {
       const f = document.createElement("div"); f.className = "o-fix";
       f.append("Vorschlag: ", Object.assign(document.createElement("code"), { textContent: a.fix.label }), " ");
       const b = document.createElement("button"); b.className = "no-print"; b.textContent = "Übernehmen";
-      const line = ta.value.split("\n")[a.fix.line - 1];
+      const line = prog().split("\n")[a.fix.line - 1];
       b.disabled = a.fix.text != null && line !== a.fix.text;
       if (b.disabled) b.title = "Der Code hat sich inzwischen geändert.";
       b.addEventListener("mousedown", e => e.preventDefault());
-      b.onclick = () => { el._setSrc(PyErr.apply(ta.value, a.fix)); if (el._codia) el._codia(); markErr(null); b.disabled = true; b.textContent = "Übernommen ✓"; };
+      b.onclick = () => { const nw = PyErr.apply(prog(), a.fix); if (CodeGroup.grouped(el)) CodeGroup.setProgram(el, nw); else el._setSrc(nw); if (el._codia) el._codia(); CodeGroup.markErr(el, null); b.disabled = true; b.textContent = "Übernommen ✓"; };
       f.appendChild(b); d.appendChild(f);
     }
     return d;
@@ -278,7 +278,9 @@ function makeCodeBlock(data) {
     outBox.appendChild(pre);
     outBox.querySelector("button").onclick = () => { if (PyRun.busy) PyRun.stop(); out = []; outInfo = ""; showOut(); scheduleSave(); };
   }
-  const syncIn = () => { inBox.hidden = !/\binput\s*\(/.test(ta.value); };
+  // ganzes Programm: bei einem durch Texte geteilten Block alle Teile zusammen (Texte als Kommentarzeilen)
+  const prog = () => CodeGroup.grouped(el) ? CodeGroup.full(el).src : ta.value;
+  const syncIn = () => { inBox.hidden = CodeGroup.grouped(el) && CodeGroup.leader(el) !== el || !/\binput\s*\(/.test(prog()); };
   function finish(m) {
     runBtn.textContent = "▶ Ausführen"; delete runBtn.dataset.running;
     const now = new Date();
@@ -290,9 +292,9 @@ function makeCodeBlock(data) {
   // Fehler analysieren: Stelle markieren und Erklärung mit Vorschlag in die Ausgabe
   function debug(a) {
     if (!a || !a.line) return;
-    const r = PyErr.build(a, ta.value);
+    const r = PyErr.build(a, prog());
     out.push({ k: "dbg", t: "", a: { type: r.type, msg: r.msg, line: r.line, col: r.col, end: r.end, hint: r.hint, fix: r.fix } });
-    markErr(r);
+    CodeGroup.markErr(el, r);
   }
   // Code ist in Ordnung, aber Python im Browser kann ihn nicht ausführen: über Codia auf dem PC laufen lassen
   function viaCodia(reason, keep) {
@@ -305,17 +307,20 @@ function makeCodeBlock(data) {
       if (res.error) { out.push({ k: "err", t: res.error + "\n" }); finish(); return; }
       const tidy = t => t.replace(/File "[^"]*[\\/](mitschrift\.py)"/g, 'File "$1"');   // Pfad des Zwischenordners weglassen
       (res.out || []).forEach(o => { if (o && typeof o.t === "string") out.push({ k: /^(out|err|in|note)$/.test(o.k) ? o.k : "out", t: tidy(o.t.slice(0, 50000)) }); });
-      if (res.err) { try { debug(PyErr.fromTraceback(res.err, ta.value, f => /mitschrift\.py$/.test(f))); } catch (e) {} }
+      if (res.err) { try { debug(PyErr.fromTraceback(res.err, prog(), f => /mitschrift\.py$/.test(f))); } catch (e) {} }
       out.push({ k: "note", t: (res.code === 0 ? "✓ In Codia fertig" : res.code == null ? "■ In Codia angehalten" : "✗ In Codia mit Fehler beendet") + ".\n" });
       finish(res.ms != null ? Math.round(res.ms) : Math.round(performance.now() - t0));
     });
   }
   function run() {
+    const lead = CodeGroup.leader(el);
+    if (lead !== el && lead._run) return lead._run();   // Teil eines geteilten Blocks: das ganze Programm läuft im ersten Teil
     if (runBtn.dataset.running === "codia") { CodiaLink.stopRun(el); delete runBtn.dataset.running; runBtn.textContent = "▶ Ausführen"; return; }
     if (PyRun.busy && runBtn.dataset.running) { PyRun.stop(); return; }
     AcPop.hide();
-    markErr(null);
-    const early = CodiaLink.needsCodia(ta.value);
+    CodeGroup.markErr(el, null);
+    const src = prog();
+    const early = CodiaLink.needsCodia(src);
     if (early) { viaCodia(early); return; }
     out = []; outInfo = "";
     let errInfo = null;
@@ -324,7 +329,7 @@ function makeCodeBlock(data) {
     showOut("startet …");
     const docFiles = FileBlocks.collect(el);
     let failed = false, venv = null;
-    Promise.all([feat("Term") ? Term.pyOptions() : Promise.resolve({ pkgs: [] }), PyLocal.venv()]).then(([opts, v]) => (venv = v, PyRun.run(ta.value, inTa.value, m => {
+    Promise.all([feat("Term") ? Term.pyOptions() : Promise.resolve({ pkgs: [] }), PyLocal.venv()]).then(([opts, v]) => (venv = v, PyRun.run(src, inTa.value, m => {
       if (m.kind === "status") { showOut(m.text); return; }
       if (m.kind === "errinfo") { errInfo = m.info; return; }
       if (m.kind === "files") { const notes = FileBlocks.apply(el, docFiles.sent, m.files); if (notes) out.push({ k: "note", t: notes }); return; }
@@ -342,7 +347,7 @@ function makeCodeBlock(data) {
       if (m.kind === "done") {
         runBtn.textContent = "▶ Ausführen"; delete runBtn.dataset.running;
         // Umgebung statt Code das Problem? Dann über Codia
-        const why = CodiaLink.afterRun(out, errInfo, failed, venv, ta.value);
+        const why = CodiaLink.afterRun(out, errInfo, failed, venv, src);
         if (why) { viaCodia(why); return; }
         debug(errInfo);
         if (out.some(o => o.k === "err" && /FileNotFoundError/.test(o.t))) {
@@ -394,7 +399,7 @@ function makeCodeBlock(data) {
     flowBox.append(head, body);
     markOld();
   }
-  function markOld() { const o = flowBox.querySelector(".code-flow-old"); if (o && flow) o.hidden = flow.src == null || flow.src === ta.value; }
+  function markOld() { const o = flowBox.querySelector(".code-flow-old"); if (o && flow) o.hidden = flow.src == null || flow.src === prog(); }
   async function getFlow(btn) {
     const old = btn && btn.textContent;
     if (btn) { btn.disabled = true; btn.textContent = "Codia zeichnet …"; }
@@ -402,7 +407,7 @@ function makeCodeBlock(data) {
     catch (e) { alert("Das Ablaufdiagramm konnte nicht erstellt werden: " + e.message); }
     finally { if (btn && btn.isConnected) { btn.disabled = false; btn.textContent = old; } }
   }
-  el._setFlow = f => { flow = f && Array.isArray(f.charts) && f.charts.length ? { charts: f.charts.map(c => ({ title: String(c.title || ""), svg: String(c.svg || ""), w: +c.w || 0 })), src: typeof f.src === "string" ? f.src : ta.value } : null; showFlow(); scheduleSave(); };
+  el._setFlow = f => { flow = f && Array.isArray(f.charts) && f.charts.length ? { charts: f.charts.map(c => ({ title: String(c.title || ""), svg: String(c.svg || ""), w: +c.w || 0 })), src: typeof f.src === "string" ? f.src : prog() } : null; showFlow(); scheduleSave(); };
   ta.addEventListener("input", markOld);
   if (canFlow()) {
     const fb = document.createElement("button");
@@ -425,7 +430,13 @@ function makeCodeBlock(data) {
     if (keep) ta.setSelectionRange(Math.min(a, src.length), Math.min(b, src.length));
     paint(); syncIn(); scheduleSave();
   };
-  ta.addEventListener("input", () => { if (el._codia) el._codia(); });
+  ta.addEventListener("input", () => { const lead = CodeGroup.leader(el); if (lead._codia) lead._codia(); if (lead !== el && lead._syncIn) lead._syncIn(); });
+  el._src = () => ta.value;
+  el._run = run;
+  el._markErr = markErr;
+  el._syncIn = syncIn;
+  el._paint = paint;
+  el._tail = [inBox, outBox, flowBox];
   if (typeof CodiaLink !== "undefined") CodiaLink.decorate(el, head, copy);
   el._getData = () => Object.assign({ type: "code", lang: "python", src: ta.value },
     inTa.value ? { stdin: inTa.value } : {}, out.length ? { out, outInfo } : {}, flow ? { flow } : {});

@@ -66,6 +66,11 @@ function makeBlock(data) {
   const make = fb ? (feat(fb[1]) ? (0, eval)(fb[1]) : makeMissingBlock) :
     { math: makeMathBlock, table: makeTableBlock, image: makeImageBlock, define: makeDefineBlock, pagebreak: makePageBreakBlock }[data.type] || makeTextBlock;
   const el = attachMargin(make(data), data.margin);
+  // zusammengehörige Code-Teile (Python-Block, der durch Texte geteilt ist): Gruppe und Text-Kennung mitspeichern
+  if (data.cg && /^[a-z0-9]{3,16}$/.test(data.cg)) el.dataset.cg = data.cg;
+  if (data.tid && /^[a-z0-9]{3,16}$/.test(data.tid)) el.dataset.tid = data.tid;
+  const getD = el._getData;
+  el._getData = () => Object.assign(getD(), el.dataset.cg ? { cg: el.dataset.cg } : {}, el.dataset.cg && el.dataset.tid ? { tid: el.dataset.tid } : {});
   if (typeof Diaplot !== "undefined") Diaplot.decorate(el, data);   // „◆ In Diaplot bearbeiten“ (nur über den HUB)
   return el;
 }

@@ -58,6 +58,8 @@ Browser/                  ältere Einzeldatei-Versionen
 
 Mit [Codia](https://github.com/GalaxySomer/Codia) (HUB ab 2.5.0) hat jeder Python-Block den Knopf **⌘ Codia** (`features/python/js/355-codia.js`): Der Block öffnet sich in der IDE, Änderungen gehen live in beide Richtungen, das Skript sieht die Datei-Blöcke der Mitschrift und schreibt geänderte oder neue Dateien zurück. Bibliotheken, die Codia in die Umgebung `.venv` im Mitschriften-Ordner installiert, nutzen die Python-Blöcke mit: reine Python-Pakete direkt (`PyLocal` in `340-ausfuehren.js`), andere über Pyodide.
 
+**Texte im Code**: Schreibt man in Codia ein `#` an den Anfang einer leeren Zeile, entsteht dort ein Textblock wie in Skriva. In der Mitschrift wird der Python-Block an diesen Texten geteilt (`356-code-gruppen.js`): Code, Text, Code … mit derselben Gruppe (`cg`) bilden weiter **ein** Programm. Ein durchgehender Rahmen zeigt den Zusammenhang, die Zeilennummern zählen weiter, „Ausführen“ (in jedem Teil) startet das ganze Programm, die Ausgabe steht unter dem letzten Teil, Fehler werden im richtigen Teil markiert. Im gemeinsamen Programm steht jeder Text als Kommentarzeile `#⟦t:id⟧`, daher stimmen die Zeilen in Codia und Skriva überein.
+
 ### Ladereihenfolge
 
 Alle Skripte teilen sich einen globalen Gültigkeitsbereich und werden in der Reihenfolge der Nummer vor dem Dateinamen geladen, über alle Features hinweg (z. B. `core/js/160-dokument.js` vor `features/zeichnen/js/170-zeichnung.js`). Neue Dateien bekommen eine passende Nummer.
