@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "app": "Skriva",
- "version": "2.6.12",
- "date": "2026-12-04",
+ "version": "2.7.0",
+ "date": "2026-12-09",
  "repo": "GalaxySomer/Skriva",
  "branch": "main",
  "hub": {
@@ -20,9 +20,9 @@
    "icon": "✦",
    "desc": "Mitschriften, Explorer und Ordner, Text mit Formatierung, Mathe-Formeln zum Anklicken und Tippen (ohne LaTeX), Tabellen mit Formeln, Bilder, Erklärungsboxen, Randnotizen und PDF-Export.",
    "deps": [],
-   "version": "1.0.19",
-   "size": 1166075,
-   "hash": "cee0476d2ed641c128fa6e2ece3fad6e4971e717c576305199a9d47ef83a6449"
+   "version": "1.0.20",
+   "size": 1166528,
+   "hash": "1c558a4622ada3fbacaa6cd0faeb0796f033e2fbf8ebeddd65d3f923f7763f58"
   },
   {
    "id": "diagramme",
@@ -77,12 +77,12 @@
    "id": "python",
    "name": "Python",
    "icon": "🐍",
-   "desc": "Python-Code-Blöcke mit Farben und Vorschlägen, Ausführen im Hintergrund (Pyodide, braucht Internet) und Datei-Blöcke für open(). Mit Codia: Block per ⌘ Codia live in der IDE bearbeiten, lokal ausführen und simulieren; Bibliotheken aus der Codia-Umgebung im Mitschriften-Ordner werden mitbenutzt.",
+   "desc": "Python-Code-Blöcke mit Farben und Vorschlägen, Ausführen im Hintergrund (Pyodide, braucht Internet) und Datei-Blöcke für open(). Mit Codia: Block per ⌘ Codia live in der IDE bearbeiten, lokal ausführen und simulieren; Bibliotheken aus der Codia-Umgebung im Mitschriften-Ordner werden mitbenutzt. Texte, die man in Codia mit # zwischen den Code schreibt, teilen den Block in der Mitschrift, er bleibt aber ein Programm.",
    "deps": [],
    "required": false,
-   "version": "1.0.7",
-   "size": 90988,
-   "hash": "81663586c32604505f53649fdf34e3ed4d6d132368ea5c1b15c40a5edbdae8bc"
+   "version": "1.0.11",
+   "size": 102759,
+   "hash": "e746f874ac43751abe4671853e6897a9f5c1a23ae52a9ba50ef4335dcb8b1e01"
   },
   {
    "id": "avr",
@@ -262,8 +262,8 @@
    "path": "features/python/css/180-python.css",
    "feature": "python",
    "type": "css",
-   "size": 5935,
-   "sha256": "dba6da608779e8acaca17da0a293c57a94262662cedcffd195d0aa25d20dd4d0"
+   "size": 7195,
+   "sha256": "3670adf4cf02a3611d58c9bfdb8576d5a7c6a3a0bcc4b661c381afe96e4052f8"
   },
   {
    "path": "features/avr/css/190-avr.css",
@@ -465,8 +465,8 @@
    "path": "core/js/160-dokument.js",
    "feature": "core",
    "type": "js",
-   "size": 29205,
-   "sha256": "84327cc76b74600d00f66be4c335f1af44901fde6045b4547cdd6f8a3ae8e1e6"
+   "size": 29658,
+   "sha256": "2b4b6a5fecb1a4ebe0bb3703478af2f940bff3cd63cd1fecb8266ea6a617e69e"
   },
   {
    "path": "features/diagramme/js/170-zeichnung.js",
@@ -633,15 +633,22 @@
    "path": "features/python/js/350-datei-block.js",
    "feature": "python",
    "type": "js",
-   "size": 26876,
-   "sha256": "f25946311ff13b36989fe12bb8920a41e0bd4d3820aa1d3e42dc19694bd682a5"
+   "size": 27784,
+   "sha256": "a4a72d35fc6634a33d9c194960bd9186b010a2c57cef4427195cddfb5e294808"
   },
   {
    "path": "features/python/js/355-codia.js",
    "feature": "python",
    "type": "js",
-   "size": 10908,
-   "sha256": "1c368e3dc7e2dfdeae173f62d0828eeb3b8348ca58eb5421b782084d8a1a8193"
+   "size": 11481,
+   "sha256": "3d337040085ad1aae44694a9407263b0abd6cd2c9acaa1b604467707bc486535"
+  },
+  {
+   "path": "features/python/js/356-code-gruppen.js",
+   "feature": "python",
+   "type": "js",
+   "size": 9030,
+   "sha256": "67fc04840444f080911c26906e68ebf28a450b48757afc63ee8562d550e41b02"
   },
   {
    "path": "features/avr/js/360-assembler.js",
