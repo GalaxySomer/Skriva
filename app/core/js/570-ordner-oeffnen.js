@@ -66,7 +66,7 @@ async function afterOpen() {
   if (feat("Gesetze")) Gesetze.reset();
   if (feat("Kalender")) await Kalender.afterOpen();
   if (feat("Learn")) await Learn.daily();
-  if (feat("CatchUp")) await CatchUp.ensure();
+  if (feat("Klausuren")) await Klausuren.ensure();
   if (feat("Learn")) Learn.showDue(false);
   OpenWith.drive();   // Dateien abholen, die andere Apps schon weitergereicht haben
 }

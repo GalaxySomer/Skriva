@@ -100,8 +100,8 @@ html.modern .fwin.front .fw-head { background: linear-gradient(135deg, #f1f2ff, 
 html.modern .lm-box, html.modern .cd-box { border-radius: 20px; }
 html.modern .fs-sec { border-radius: 14px; }
 html.modern .fv-banner { border-radius: 14px; }
-html.modern .cu-session, html.modern .cu-logbox, html.modern .cu-day, html.modern .cu-mod, html.modern .cu-timer { border-radius: 16px; border-color: var(--line); }
-html.modern .cu-toast { border-radius: 12px; background: #1d2033; }
+html.modern .kl-card, html.modern .kl-timer, html.modern .kl-tabs button { border-radius: 16px; border-color: var(--line); }
+html.modern .kl-toast { border-radius: 12px; background: #1d2033; }
 html.modern .lex-item, html.modern .gl-item { border-radius: 10px; }
 html.modern #lexQ, html.modern #glexQ { border-radius: 12px; }
 html.modern .qc-pop { border-radius: 14px; border-color: #d6dbff; box-shadow: var(--sh-pop); }

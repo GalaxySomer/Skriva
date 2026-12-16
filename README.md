@@ -50,7 +50,7 @@ Browser/                  ältere Einzeldatei-Versionen
 | gesetze | Gesetze | |
 | kalender | Kalender | |
 | lernapps | Lern-Apps | |
-| catchup | Catch-up | kalender, lernapps |
+| klausuren | Lernen & Klausuren: Lern-Timer je Fach, Probeklausuren mit Zeitlimit (Antworten gesperrt oder Foto-Abgabe), eigene Bewertung, Statistik | |
 | terminal | Terminal | |
 | modern | Modernes Design (zweites Aussehen, umschaltbar) | |
 

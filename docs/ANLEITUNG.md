@@ -10,7 +10,7 @@ Der **HUB** ist ein Starter für mehrere Apps, ähnlich wie die Creative Cloud. 
 - **Erster Start:** Ist noch nichts installiert, öffnet der HUB gleich die Seite von Skriva mit allen Features zum Ankreuzen. Das Grundprogramm ist immer dabei, alles andere ist frei wählbar. **Installieren** lädt nur die gewählten Teile.
 - **Starten:** **Öffnen** (bzw. **▶ Öffnen**). Zuerst erscheint kurz ein Startbildschirm mit dem Skriva-Logo, der Version und dem GitHub-Repository, aus dem das Programm kommt. Danach öffnet sich Skriva und der HUB tritt in den Hintergrund.
 - **Updates:** Bei jedem Start fragt der HUB bei GitHub nach. Gibt es eine neue Version, zeigt die App ein gelbes **Update**-Schild, unter **Updates** steht sie mit den geänderten Features. **Aktualisieren** lädt nur die Dateien, die sich wirklich geändert haben. Jede Datei wird mit ihrer Prüfsumme kontrolliert. **⟳ Prüfen** unten links fragt sofort nach.
-- **Features installieren oder entfernen:** Beim Klick auf die App (oder **⋯ → Details & Features**) öffnet sich ihre Seite. Unter **Features** Haken setzen oder entfernen und **Änderungen übernehmen**. Braucht ein Feature ein anderes (Catch-up braucht Kalender und Lern-Apps), wird das automatisch mit ausgewählt bzw. nach Rückfrage mit entfernt. Deine Mitschriften bleiben immer erhalten. Fehlt ein Feature, zeigen Blöcke daraus (z. B. ein Assembler-Block) einen Hinweis, ihr Inhalt bleibt aber gespeichert und ist nach dem Installieren wieder da.
+- **Features installieren oder entfernen:** Beim Klick auf die App (oder **⋯ → Details & Features**) öffnet sich ihre Seite. Unter **Features** Haken setzen oder entfernen und **Änderungen übernehmen**. Braucht ein Feature ein anderes (z. B. ein Feature, das ein anderes voraussetzt), wird das automatisch mit ausgewählt bzw. nach Rückfrage mit entfernt. Deine Mitschriften bleiben immer erhalten. Fehlt ein Feature, zeigen Blöcke daraus (z. B. ein Assembler-Block) einen Hinweis, ihr Inhalt bleibt aber gespeichert und ist nach dem Installieren wieder da.
 - **Info:** Der Reiter **Info** zeigt installierte und neueste Version, Installationsdatum, Quelle (GitHub-Link), Commit und Installationsordner.
 - **HUB-Updates:** Der HUB prüft beim Start auch, ob es eine neue Version von ihm selbst gibt (GitHub-Releases). Dann erscheint oben **HUB X.Y ist da** und unter **Updates** eine eigene Zeile. **HUB aktualisieren** lädt die neue HUB.exe, prüft sie, ersetzt die alte Datei und startet den HUB neu. **Was ist neu?** öffnet die Release-Seite. Unter **Über den HUB** gibt es **Nach HUB-Updates suchen**. Liegt die HUB.exe in einem Ordner ohne Schreibrecht, öffnet der HUB stattdessen die Release-Seite zum Herunterladen.
 - **App-Einstellungen** (Reiter **Einstellungen** auf der App-Seite oder **⋯ → App-Einstellungen**):
@@ -55,7 +55,7 @@ Oben läuft eine schlanke Kopfzeile über die ganze Breite. Die Funktionen sind 
   - **⟳** liest den Ordner neu ein.
   - **🔔** zeigt fällige Lern-Apps.
 - **Rechts die drei Menüs:**
-  - **🗓 Planen:** 🧭 Catch-up (Lernplan und Timer), 📅 Kalender (Stundenplan).
+  - **🗓 Planen:** 🎓 Lernen & Klausuren (Lern-Timer, Probeklausuren, Statistik), 📅 Kalender (Stundenplan).
   - **📚 Nachschlagen:** 📖 Lexikon, ⚖ Gesetze.
   - **🧰 Werkzeuge:** 🧮 Rechner, 🔢 Zahlensysteme, x= Gleichungen, 🐞 AVR-Simulator, 🔌 Arduino-Schaltung, ◫ PDF daneben, >_ Terminal.
 - **Ganz rechts** steht der geöffnete Ordner. Ein Klick darauf wechselt ihn.
@@ -462,58 +462,37 @@ Ein Klick auf die Lern-App öffnet den Editor, **▶ Üben** startet sie. Nach d
 
 **Wiederholen:** Im Editor stellst du ein, wie oft die App wiederholt werden soll (täglich, alle 2 Tage, wöchentlich, alle 2 Wochen, monatlich) und wann das nächste Mal ist. Fällige Apps erscheinen beim Öffnen des Programms in einem Fenster. Dort kannst du **Lösen**, **1 Std. später** oder **Morgen** wählen. Fällige Apps sind im Explorer mit einem roten Punkt markiert, und die Glocke 🔔 zeigt jederzeit, wie viele fällig sind.
 
-Automatisch erzeugte Wiederholungstests gibt es nicht mehr. Alte Tests aus dem Ordner „Wiederholungen“ werden beim Öffnen entfernt. Tests, die du mit „Behalten“ gesichert hast, und eigene Lern-Apps bleiben erhalten. An ihre Stelle tritt **Catch-up**.
+Automatisch erzeugte Wiederholungstests gibt es nicht mehr. Alte Tests aus dem Ordner „Wiederholungen“ werden beim Öffnen entfernt. Tests, die du mit „Behalten“ gesichert hast, und eigene Lern-Apps bleiben erhalten. Lernzeiten und Probeklausuren findest du unter **Lernen & Klausuren**.
 
-## Catch-up (Lernplan und Lern-Timer)
-**🧭 Catch-up** (Menü **🗓 Planen**) öffnet ein eigenes Fenster mit deinem Lernplan. Grundlage ist das Modulhandbuch des Studiengangs Digital Administration und Cyber Security (HS Bund, ab 01.04.2025). Es ist mit allen Modulen, Teilmodulen, Stundenzahlen und Inhalten eingebaut.
+## Lernen & Klausuren (Lern-Timer, Probeklausuren, Statistik)
+**🎓 Lernen & Klausuren** (Menü **🗓 Planen**) hat drei Bereiche: **⏱ Lernen**, **📝 Probeklausuren** und **📊 Statistik**. Es ersetzt das frühere Catch-up. Deine bisherigen Lernzeiten aus Catch-up werden beim ersten Öffnen übernommen (unter „ohne Fach“).
 
-Dafür gleicht Catch-up vier Dinge ab:
-- **Stundenplan im Kalender:** Jede Stunde wird einem Teilmodul zugeordnet, über die Nummer (z. B. „2.1“) oder den Namen („Staatsrecht I“). Steht nur der Modulname da (z. B. „Mathematik“), werden die Stunden der Reihe nach auf die Teilmodule verteilt.
-- **Mitschriften in allen Ordnern:** Jede Mitschrift wird über Fach, Überschrift oder Ordnernamen einem Modul zugeordnet, notfalls über den Inhalt. Dann prüft Catch-up, welche Inhalte aus dem Modulhandbuch schon in deinen Mitschriften stehen.
-- **Deine Lern-Apps:** Fällige und geplante Lern-Apps kommen in den Plan, ebenso Lern-Apps zu einem Modul mit anstehender Prüfung. Neue Lern-Apps werden automatisch erkannt.
-- **Termine:** Hausaufgaben und Termine mit „Klausur“, „Prüfung“ oder „Test“ im Namen.
+**⏱ Lernen (Lern-Timer):**
+- **Fach** wählen. In der Liste stehen die Fächer deiner Mitschriften, aus dem Stundenplan und alle, die du schon benutzt hast. Mit **＋ Neues Fach …** legst du eins an.
+- **Timer:** *Lernblöcke mit Pausen* (Standard 45 Min. lernen, 10 Min. Pause, nach jedem dritten Block 25 Min.) oder *Stoppuhr ohne Pausen*. Dazu die **Dauer**: offen oder z. B. 1,5 Std.
+- **▶ Lern-Timer starten.** Beim Wechsel zwischen Lernen und Pause ertönt ein Ton und es kommt ein Tipp für die Pause. Ist Skriva im Hintergrund, kommt eine Benachrichtigung, wenn du sie erlaubt hast.
+- Der Timer läuft weiter, auch in Mitschriften. Unten rechts bleibt eine kleine Anzeige mit Fach, Zeit, **⏸ / ▶**, **⏭** und **⏹**. Während der Timer läuft, kannst du das Fach noch ändern.
+- **⏹ Beenden** speichert die Lernzeit beim Fach. Die Session übersteht ein Neuladen. Ist Skriva länger als 10 Minuten zu, wird sie dort angehalten, wo du aufgehört hast.
+- **Heute** zeigt die Lernzeit des Tages je Fach und dein Tagesziel (änderbar, getrennt für Mo–Fr und Wochenende).
+- **＋ Lernzeit nachtragen** für Zeit, die du ohne Timer gelernt hast. Falsche Einträge löschst du mit ✕.
 
-Daraus entstehen Aufgaben:
-- 📝 **Hausaufgaben** vor ihrem Fälligkeitstag.
-- ✍ **Mitschrift nachholen** für vergangene Stunden der letzten sechs Wochen ohne Mitschrift.
-- 🎯 **Lern-App üben**, wenn sie fällig ist oder eine Prüfung im Modul ansteht.
-- 🎓 **Prüfungsvorbereitung:** Alle Inhalte des Moduls, die noch in keiner Mitschrift stehen, kurz vorher eine Gesamtwiederholung.
-- 📖 **Nacharbeiten:** Themen, die laut gehaltenen Stunden schon dran gewesen sein müssten, aber fehlen.
-- 🔜 **Vorbereiten** der Stunden der nächsten sieben Tage.
+**📝 Probeklausuren:**
+1. **＋ Neue Probeklausur:** Titel, Fach, **Bearbeitungszeit**, **Nachfrist für Fotos** und die **Bewertung** (Note, Notenpunkte 0–15 oder Prozent) festlegen.
+2. **Aufgaben** anlegen, jeweils mit Punkten und der Art der Abgabe:
+   - *im Programm schreiben*: Du schreibst die Antwort in Skriva. Wenn die Zeit um ist, wird sie gesperrt und lässt sich nicht mehr ändern.
+   - *auf Papier, Foto hochladen*: Du löst auf Papier und lädst ein oder mehrere Fotos bzw. Scans hoch. Das geht während der Zeit und danach noch in der Nachfrist (Standard 10 Min.). Danach sind auch die Fotos gesperrt.
+   - Optional hängst du ein **Aufgabenblatt** (PDF oder Bild) an. Es bleibt bis zum Start verborgen.
+3. **▶ Probeklausur starten:** Die Zeit läuft ab sofort, auch wenn du Skriva schließt. 5 Minuten vor Schluss kommt ein Hinweis. **✓ Vorzeitig abgeben** beendet früher. Ein Lern-Timer wird beim Start beendet und gespeichert.
+4. **Bewerten:** Nach der Abgabe trägst du bei jeder Aufgabe die **erreichten Punkte** und auf Wunsch eine Anmerkung ein. Skriva zeigt die Summe, den Prozentwert und einen **Vorschlag** für die Note (z. B. 50 % = 4,0, 95 % = 1,0). Die **Gesamtbewertung** bestimmst du selbst, dann **✓ Bewertung speichern**. Ändern kannst du sie jederzeit.
+- **Kopie zum Wiederholen** legt dieselbe Klausur noch einmal als Entwurf an.
+- Die Bearbeitungszeit zählt als Lernzeit im Fach.
 
-**Lernplan mit Pausen:** Die Aufgaben werden nach Dringlichkeit auf die nächsten 14 Tage verteilt, in deine freie Lernzeit. Stunden und Termine aus dem Kalender bleiben frei, plus 15 Minuten Puffer. Gelernt wird in Blöcken: Nach jedem Lernblock (Standard 45 Min.) kommt eine kurze Pause (10 Min.), nach jedem dritten Block eine lange (25 Min.). Mehr als die eingestellten Minuten pro Tag werden nicht verplant. Was du heute schon gelernt hast, wird davon abgezogen.
+**📊 Statistik** (letzte 7, 30, 90 Tage oder ein Jahr):
+- **Lernzeit** je Tag bzw. Woche, Probeklausuren farbig abgesetzt, mit Summe und Durchschnitt.
+- **Lernzeit je Fach** mit Anteil.
+- **Probeklausuren** je Fach: Anzahl, Ø Note, beste und letzte Note, Ø Punkte in Prozent und der Verlauf. Darunter alle bewerteten Klausuren, ein Klick öffnet sie.
 
-**Catch-up-Session (Timer):**
-- **▶ Catch-up starten** startet den Lern-Timer, zu jeder Zeit, auch außerhalb der geplanten Lernzeit.
-- Vor dem Start stellst du Lernblock, kurze Pause, lange Pause, nach wie vielen Blöcken die lange Pause kommt, und die Dauer ein (offen oder z. B. 1,5 Std.).
-- Der Timer wechselt selbst zwischen Lernen und Pause. Beim Wechsel ertönt ein kurzer Ton, und es erscheint ein Tipp für eine gesunde Pause, z. B. aufstehen, trinken oder in die Ferne schauen. Ist das Programm im Hintergrund, kommt eine Benachrichtigung, wenn du sie im Browser erlaubt hast.
-- Der Timer läuft im Hintergrund weiter. Unten rechts bleibt in jeder Ansicht eine kleine Anzeige mit **⏸ Anhalten / ▶ Weiter**, **⏭ Phase überspringen** und **⏹ Beenden**. Ein Klick darauf öffnet Catch-up.
-- Die Session übersteht auch ein Neuladen. Ist das Programm länger als 10 Minuten zu, wird sie dort angehalten, wo du aufgehört hast.
-- In der Session siehst du die **aktuelle Aufgabe**: **Öffnen / ▶ Üben / ＋ Mitschrift**, **✓ Erledigt, nächste** oder **Überspringen**. Im Plan setzt **⇢** eine andere Aufgabe als nächste, **▶** startet eine Session direkt mit dieser Aufgabe.
-- **⏹ Beenden** speichert die Session.
-
-**Lernzeit:** Unter „Lernzeit“ siehst du, wie lange du heute und in den letzten sieben Tagen gelernt hast (Balken je Tag), dein Tagesziel und die letzten Sessions mit Lern- und Pausenzeit.
-
-An jeder Aufgabe im Plan:
-- **✓** hakt sie ab, **↶** macht das rückgängig.
-- **Öffnen** öffnet die passende Mitschrift, **▶ Üben** startet die Lern-App.
-- **＋ Mitschrift** legt eine neue Mitschrift im Ordner des Moduls an.
-
-Aufgaben verschwinden auch von selbst, z. B. wenn eine neue Mitschrift das Thema abdeckt oder eine Lern-App geübt wurde.
-
-**⚙ Einstellungen:**
-- Semester: automatisch aus dem Stundenplan, selbst gewählt oder über den Studienbeginn. In den Praxissemestern zeigt Catch-up Rückstände aus dem vorigen Theoriesemester.
-- Schwerpunkt im 6. Semester.
-- Lernzeit und Minuten pro Tag, getrennt für Mo–Fr und das Wochenende.
-
-**Stand im Curriculum:** Pro Modul siehst du einen Balken mit gehaltenen Stunden (dunkel) und geplanten Stunden (hell). Darunter stehen die Inhalte:
-- ✓ steht schon in einer Mitschrift.
-- ! war laut Stundenzahl schon dran, fehlt aber.
-- ○ kommt noch.
-
-**Nicht zugeordnet:** Hier weist du Stundenplan-Einträge oder Fächer, die nicht erkannt wurden, von Hand einem Teilmodul zu.
-
-Alles wird in der versteckten Datei `.mitschriften-catchup.json` im Hauptordner gespeichert. Den früheren Ordner „Catch-up“ räumt das Programm automatisch weg, wenn er leer ist.
+Alles steht in der versteckten Datei `.mitschriften-klausuren.json` im Hauptordner, Fotos und Aufgabenblätter im versteckten Ordner `.skriva-klausuren`.
 
 ## PDF-Export
 **Rechtsklick auf die Mitschrift → ⤓ Als PDF exportieren** öffnet den Druckdialog. Ist die Datei noch nicht offen, wird sie vorher geöffnet. Das Seitenformat aus den Dateieinstellungen wird übernommen. Dort als Ziel **„Als PDF speichern“** wählen. Bedienknöpfe werden dabei ausgeblendet, Kopfzeile mit Fach, Überschrift und Datum kommt mit.

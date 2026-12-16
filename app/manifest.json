@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "app": "Skriva",
- "version": "2.7.1",
- "date": "2026-12-09",
+ "version": "2.8.0",
+ "date": "2026-12-16",
  "repo": "GalaxySomer/Skriva",
  "branch": "main",
  "hub": {
@@ -20,9 +20,9 @@
    "icon": "✦",
    "desc": "Mitschriften, Explorer und Ordner, Text mit Formatierung, Mathe-Formeln zum Anklicken und Tippen (ohne LaTeX), Tabellen mit Formeln, Bilder, Erklärungsboxen, Randnotizen und PDF-Export.",
    "deps": [],
-   "version": "1.0.20",
-   "size": 1166528,
-   "hash": "1c558a4622ada3fbacaa6cd0faeb0796f033e2fbf8ebeddd65d3f923f7763f58"
+   "version": "1.0.21",
+   "size": 1160474,
+   "hash": "8150e808514ad54ca54b5ef55976c82b503103fdb0d61a569f12186a165bb5b3"
   },
   {
    "id": "diagramme",
@@ -151,18 +151,15 @@
    "hash": "4dceeb205ca4ede4ec50fbf09958126ac832eba4508e179454df86b0ad755363"
   },
   {
-   "id": "catchup",
-   "name": "Catch-up",
-   "icon": "🧭",
-   "desc": "Lernplan nach Modulhandbuch und Lern-Timer.",
-   "deps": [
-    "kalender",
-    "lernapps"
-   ],
+   "id": "klausuren",
+   "name": "Lernen & Klausuren",
+   "icon": "🎓",
+   "desc": "Lern-Timer mit Fach-Auswahl (Lernblöcke mit Pausen oder Stoppuhr), Probeklausuren mit fester Bearbeitungszeit: Antworten im Programm werden danach gesperrt, Papier-Lösungen als Foto hochgeladen. Danach selbst bewerten und Note eintragen. Alles in einer Statistik je Fach.",
+   "deps": [],
    "required": false,
-   "version": "1.0.1",
-   "size": 97357,
-   "hash": "1d379acafa7ba8956869491b88502b37c55db3884e1c77ce77b12cbb67a2e278"
+   "version": "1.0.0",
+   "size": 66926,
+   "hash": "4a1372b2ef4ae712f89072354823e486e77cad329e5cfd35b55b3b4238b7a740"
   },
   {
    "id": "modern",
@@ -171,9 +168,9 @@
    "desc": "Zweites Aussehen mit weniger Text, mehr Rundungen und frischeren Farben. In Skriva mit 🎨 oder im HUB unter App-Einstellungen umschaltbar, das klassische Design bleibt erhalten.",
    "deps": [],
    "required": false,
-   "version": "1.0.3",
-   "size": 9577,
-   "hash": "8540e4ca650ed55af2c1ceadc2dc1c4778058c37c5d332deea568e891e1876a5"
+   "version": "1.0.4",
+   "size": 9537,
+   "hash": "054a69d9ebd80fb182f34329d65a60ed3fbd9b92ae271f0daf43ab9bf50fdd6a"
   },
   {
    "id": "terminal",
@@ -192,8 +189,8 @@
    "path": "index.template.html",
    "feature": "core",
    "type": "template",
-   "size": 19994,
-   "sha256": "66ab0e296362398be4f47b8e4448b0fd38355e4f67d9d7cadaa26ee3fe0376ee"
+   "size": 20077,
+   "sha256": "066ebeb8fb930c49ee1526f710615268bc543decb5910dbdd29c608007158939"
   },
   {
    "path": "core/css/100-basis.css",
@@ -213,8 +210,8 @@
    "path": "core/css/120-layout.css",
    "feature": "core",
    "type": "css",
-   "size": 38780,
-   "sha256": "8149511eb7bfae8becc1fb9d173208c4d4292f408a026174fe0783f2add84a82"
+   "size": 32627,
+   "sha256": "6f1f087d1cf78dfa4e6d997be2504a5a0afc3f458d087bf08e5bbfcc7310068d"
   },
   {
    "path": "features/kalender/css/130-kalender.css",
@@ -287,6 +284,13 @@
    "sha256": "dd205836961f55d1c1a8f617f42055d8c5e63ae2e4b6501b76d50d915c85db1d"
   },
   {
+   "path": "features/klausuren/css/215-klausuren.css",
+   "feature": "klausuren",
+   "type": "css",
+   "size": 9631,
+   "sha256": "afe7ca2d716ad715b5211579d833222c25cae0fa4e4af367ff03af5d1bd5e66c"
+  },
+  {
    "path": "core/css/220-dialoge.css",
    "feature": "core",
    "type": "css",
@@ -325,16 +329,8 @@
    "path": "features/modern/css/900-modern.css",
    "feature": "modern",
    "type": "css",
-   "size": 8358,
-   "sha256": "498f860761384c319c0c6e0b3963c0a222df125b06a51edfab21989fa713e1bf"
-  },
-  {
-   "path": "features/catchup/data/curriculum.json",
-   "feature": "catchup",
-   "type": "data",
-   "id": "curriculum",
-   "size": 48251,
-   "sha256": "6c203dd16869dc6938384bc84777926ada0ac9c3aabae071b0d6d1d05ea57bf8"
+   "size": 8318,
+   "sha256": "0fb26d3065eec2d3c7c8e8952e65c9aeb02fcca450386d3dbb90eaedfa097eea"
   },
   {
    "path": "features/gesetze/data/lawdata-bbg.txt",
@@ -395,8 +391,8 @@
    "path": "core/js/100-features.js",
    "feature": "core",
    "type": "js",
-   "size": 1863,
-   "sha256": "4ca761c1c13bef9833fe94d7e53d0e07bf765fb660315c96d51320d7e2baf680"
+   "size": 1875,
+   "sha256": "d349a968f587260f195a9c2307ceb31a7e6f45e62a3c4f4eaf46fe4adcb848dd"
   },
   {
    "path": "core/js/105-mathlive.js",
@@ -784,11 +780,11 @@
    "sha256": "2a09bff0418f4512f16fbe264184ad43ecf4d07e5fc5b3bb300e27a0f95932dc"
   },
   {
-   "path": "features/catchup/js/550-catchup.js",
-   "feature": "catchup",
+   "path": "features/klausuren/js/550-klausuren.js",
+   "feature": "klausuren",
    "type": "js",
-   "size": 49106,
-   "sha256": "6a94e289cec6002d50f22334815ad841c2918d82b685021030c97eba005f6a09"
+   "size": 57295,
+   "sha256": "73dc75e82beb12fe8076fc74e5b95b0d116701325eec9292269f62a02b370ef5"
   },
   {
    "path": "core/js/560-knoepfe-druck.js",
@@ -801,8 +797,8 @@
    "path": "core/js/570-ordner-oeffnen.js",
    "feature": "core",
    "type": "js",
-   "size": 4555,
-   "sha256": "89e2e158bb979b905ca18ae624c6507b44323b11917a2340032e8f5edb951dbd"
+   "size": 4559,
+   "sha256": "f58e46f5d24803f48be8caf14fca70460957bb4f2bdd8c947503f36c36d7a090"
   },
   {
    "path": "features/terminal/js/580-terminal.js",
