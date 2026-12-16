@@ -53,6 +53,7 @@ Browser/                  ältere Einzeldatei-Versionen
 | klausuren | Lernen & Klausuren: Lern-Timer je Fach, Probeklausuren mit Zeitlimit (Antworten gesperrt oder Foto-Abgabe), eigene Bewertung, Statistik | |
 | terminal | Terminal | |
 | modern | Modernes Design (zweites Aussehen, umschaltbar) | |
+| ki | KI-Assistent (freiwillig, HUB ab 2.11.0): Chat mit Claude oder ChatGPT, Zugriff wählbar (Nur Chat, Nur ansehen, Dokument bearbeiten, Alle Dateien im Ordner) | |
 
 ### Codia
 

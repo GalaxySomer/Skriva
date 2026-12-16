@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "app": "Skriva",
- "version": "2.8.0",
+ "version": "2.9.0",
  "date": "2026-12-16",
  "repo": "GalaxySomer/Skriva",
  "branch": "main",
@@ -20,9 +20,9 @@
    "icon": "✦",
    "desc": "Mitschriften, Explorer und Ordner, Text mit Formatierung, Mathe-Formeln zum Anklicken und Tippen (ohne LaTeX), Tabellen mit Formeln, Bilder, Erklärungsboxen, Randnotizen und PDF-Export.",
    "deps": [],
-   "version": "1.0.21",
-   "size": 1160474,
-   "hash": "8150e808514ad54ca54b5ef55976c82b503103fdb0d61a569f12186a165bb5b3"
+   "version": "1.0.22",
+   "size": 1160523,
+   "hash": "6f82cef69d3c08613d15bb67123613c4dba1a542159943c97195a51e7a1e2d70"
   },
   {
    "id": "diagramme",
@@ -182,6 +182,21 @@
    "version": "1.0.1",
    "size": 22264,
    "hash": "e9b1af197925f4c46165d7cfbf4ba8bc680a9a9c5013dbbd83b6bb88cee305bd"
+  },
+  {
+   "id": "ki",
+   "name": "KI-Assistent",
+   "icon": "✨",
+   "optional": true,
+   "requires": {
+    "hub": "2.11.0"
+   },
+   "desc": "Freiwillig: ein KI-Chat (Claude oder ChatGPT, eigener API-Schlüssel im HUB). Du wählst, was die KI darf: nur chatten, die Mitschrift ansehen, sie bearbeiten oder alle Dateien im Ordner. Mit Bearbeitungszugriff fügt sie Texte, Formeln, Tabellen, Erklärungsboxen, Python- und Assembler-Blöcke, Koordinatensysteme und Diagramme ein, ändert und formatiert sie und legt neue Mitschriften an. Jede Änderung lässt sich rückgängig machen.",
+   "deps": [],
+   "required": false,
+   "version": "1.0.0",
+   "size": 58689,
+   "hash": "af25f5d76835cd89734b01a05595cd5b1a9633a98d7b0bd10b2ecb56638b101f"
   }
  ],
  "files": [
@@ -324,6 +339,13 @@
    "type": "css",
    "size": 1535,
    "sha256": "7510f752f0fc7dcdd4b4403c531b361ad90010813be53fd460b784adc66cbdbf"
+  },
+  {
+   "path": "features/ki/css/800-ki.css",
+   "feature": "ki",
+   "type": "css",
+   "size": 6556,
+   "sha256": "fc8a6f941d457a65ed4ea0e2859226b87938a503b3a2a10a78a6caecb220ae28"
   },
   {
    "path": "features/modern/css/900-modern.css",
@@ -818,8 +840,22 @@
    "path": "core/js/590-start.js",
    "feature": "core",
    "type": "js",
-   "size": 2731,
-   "sha256": "c3b7ff4c3041c5c517993357565625c4f410e00a94f8acaebe889f58b772cdc9"
+   "size": 2780,
+   "sha256": "c4e89e516c99458568d5ccc5ab9d3e3fbebe26bab4fb7682dd807a14759fb15e"
+  },
+  {
+   "path": "features/ki/js/800-ki.js",
+   "feature": "ki",
+   "type": "js",
+   "size": 33302,
+   "sha256": "9b26fd39b389d95091f181a09a2caf8ddc8f9db327b246803f33beb424285b39"
+  },
+  {
+   "path": "features/ki/js/810-ki-skriva.js",
+   "feature": "ki",
+   "type": "js",
+   "size": 18831,
+   "sha256": "13cd8e3eb6e7050994c15065c72cda3451468422238c7e4725e6ea0928899dfc"
   },
   {
    "path": "core/assets/skriva.svg",
