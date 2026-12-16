@@ -38,7 +38,7 @@ function assemble(manifest, installed, read, opts = {}) {
   return html;
 }
 
-// Features mit allen Abhängigkeiten (z. B. Catch-up braucht Kalender und Lern-Apps)
+// Features mit allen Abhängigkeiten (z. B. ein Feature, das ein anderes braucht)
 function withDeps(manifest, ids) {
   const byId = Object.fromEntries(manifest.features.map(f => [f.id, f]));
   const out = new Set();
