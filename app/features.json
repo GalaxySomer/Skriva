@@ -18,6 +18,7 @@
     { "id": "lernapps", "name": "Lern-Apps", "icon": "🃏", "desc": "Karteikarten, Quiz, Zuordnen und Lückentexte mit Wiederholungen." },
     { "id": "klausuren", "name": "Lernen & Klausuren", "icon": "🎓", "desc": "Lern-Timer mit Fach-Auswahl (Lernblöcke mit Pausen oder Stoppuhr), Probeklausuren mit fester Bearbeitungszeit: Antworten im Programm werden danach gesperrt, Papier-Lösungen als Foto hochgeladen. Danach selbst bewerten und Note eintragen. Alles in einer Statistik je Fach." },
     { "id": "modern", "name": "Modernes Design", "icon": "🎨", "desc": "Zweites Aussehen mit weniger Text, mehr Rundungen und frischeren Farben. In Skriva mit 🎨 oder im HUB unter App-Einstellungen umschaltbar, das klassische Design bleibt erhalten." },
-    { "id": "terminal", "name": "Terminal", "icon": ">_", "desc": "Terminal wie in VS Code für Dateien und Python." }
+    { "id": "terminal", "name": "Terminal", "icon": ">_", "desc": "Terminal wie in VS Code für Dateien und Python." },
+    { "id": "ki", "name": "KI-Assistent", "icon": "✨", "optional": true, "requires": { "hub": "2.11.0" }, "desc": "Freiwillig: ein KI-Chat (Claude oder ChatGPT, eigener API-Schlüssel im HUB). Du wählst, was die KI darf: nur chatten, die Mitschrift ansehen, sie bearbeiten oder alle Dateien im Ordner. Mit Bearbeitungszugriff fügt sie Texte, Formeln, Tabellen, Erklärungsboxen, Python- und Assembler-Blöcke, Koordinatensysteme und Diagramme ein, ändert und formatiert sie und legt neue Mitschriften an. Jede Änderung lässt sich rückgängig machen." }
   ]
 }

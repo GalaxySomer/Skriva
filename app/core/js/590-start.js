@@ -1,6 +1,6 @@
 "use strict";
 
-// Die KI-Funktion wurde entfernt: alte Einstellungen (auch einen gespeicherten API-Schlüssel) löschen
+// Alte KI-Einstellungen (bis v30, mit API-Schlüssel im Browser) löschen. Die neue KI ist das freiwillige Feature „ki“, der Schlüssel liegt im HUB
 try { localStorage.removeItem("mitschriften-ai"); localStorage.removeItem("mitschriften-ai-open"); } catch (e) {}
 // Im HUB: Ordner kommt vom HUB und bleibt gespeichert. Ohne Ordner fragt ein Fenster einmal nach einem.
 async function hubOpen(info) {
