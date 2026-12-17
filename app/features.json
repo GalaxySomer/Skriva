@@ -13,7 +13,7 @@
     { "id": "avr", "name": "AVR-Assembler & Arduino", "icon": "⚙", "desc": "AVR-Assembler wie Microchip Studio mit Farben, Vorschlägen und Erklärungen. ▶ Ausführen zeigt Register und Ausgabe, ◉ Simulation lässt das Programm in einem kleinen Fenster auf dem virtuellen Arduino mit seinen Bauteilen laufen (fehlen sie, werden sie aus dem Code abgeleitet). Schaltung bearbeiten, Debugger und der echte Arduino: mit Assemblix (◈ Assemblix, ⚡ Auf Arduino)." },
     { "id": "pdf", "name": "PDF-Werkzeuge", "icon": "📕", "desc": "PDFs ansehen, markieren, kommentieren und bearbeiten, PDF daneben (Split-Screen)." },
     { "id": "lexikon", "name": "Lexikon & Formelsammlung", "icon": "📖", "desc": "Eigene Begriffe und Definitionen, Formelsammlung und Begriffe im Text erkennen." },
-    { "id": "gesetze", "name": "Gesetze", "icon": "⚖", "desc": "GG, VwVfG, BGB, BBG, GRCh und weitere Gesetze mit Suche, Markierungen, Notizen und @-Erwähnungen im Text." },
+    { "id": "gesetze", "name": "Gesetze", "icon": "⚖", "desc": "GG, VwVfG, VwGO, BGB, BBG, GRCh und weitere Gesetze mit Suche, Markierungen, Notizen und @-Erwähnungen im Text." },
     { "id": "kalender", "name": "Kalender", "icon": "📅", "desc": "Stundenplan, Hausaufgaben und Termine mit Erinnerungen." },
     { "id": "lernapps", "name": "Lern-Apps", "icon": "🃏", "desc": "Karteikarten, Quiz, Zuordnen und Lückentexte mit Wiederholungen." },
     { "id": "klausuren", "name": "Lernen & Klausuren", "icon": "🎓", "desc": "Lern-Timer mit Fach-Auswahl (Lernblöcke mit Pausen oder Stoppuhr), Probeklausuren mit fester Bearbeitungszeit: Antworten im Programm werden danach gesperrt, Papier-Lösungen als Foto hochgeladen. Danach selbst bewerten und Note eintragen. Alles in einer Statistik je Fach." },

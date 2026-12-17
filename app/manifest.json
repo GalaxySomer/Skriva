@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "app": "Skriva",
- "version": "2.9.0",
- "date": "2026-12-16",
+ "version": "2.9.1",
+ "date": "2026-12-17",
  "repo": "GalaxySomer/Skriva",
  "branch": "main",
  "hub": {
@@ -20,9 +20,9 @@
    "icon": "✦",
    "desc": "Mitschriften, Explorer und Ordner, Text mit Formatierung, Mathe-Formeln zum Anklicken und Tippen (ohne LaTeX), Tabellen mit Formeln, Bilder, Erklärungsboxen, Randnotizen und PDF-Export.",
    "deps": [],
-   "version": "1.0.22",
-   "size": 1160523,
-   "hash": "6f82cef69d3c08613d15bb67123613c4dba1a542159943c97195a51e7a1e2d70"
+   "version": "1.0.23",
+   "size": 1160529,
+   "hash": "e630b5dbe31acbf47976c6cb5876a2ee9174d51a1fa768a646157ceb124ef1cb"
   },
   {
    "id": "diagramme",
@@ -121,12 +121,12 @@
    "id": "gesetze",
    "name": "Gesetze",
    "icon": "⚖",
-   "desc": "GG, VwVfG, BGB, BBG, GRCh und weitere Gesetze mit Suche, Markierungen, Notizen und @-Erwähnungen im Text.",
+   "desc": "GG, VwVfG, VwGO, BGB, BBG, GRCh und weitere Gesetze mit Suche, Markierungen, Notizen und @-Erwähnungen im Text.",
    "deps": [],
    "required": false,
-   "version": "1.0.0",
-   "size": 897222,
-   "hash": "2d092c75c0457a3d50eabf401c6b8b1af28fc8639feb1140133ca8be0e2e6914"
+   "version": "1.0.1",
+   "size": 973696,
+   "hash": "3a12d4e0faa5d1a9289b270e7719c7f182d2fb5ebbc89a4c8384600ae6732048"
   },
   {
    "id": "kalender",
@@ -204,8 +204,8 @@
    "path": "index.template.html",
    "feature": "core",
    "type": "template",
-   "size": 20077,
-   "sha256": "066ebeb8fb930c49ee1526f710615268bc543decb5910dbdd29c608007158939"
+   "size": 20083,
+   "sha256": "a9d4948e36033646561abf643e9bb039fe264cad2b1cd89d39395da8021dbfe2"
   },
   {
    "path": "core/css/100-basis.css",
@@ -385,6 +385,14 @@
    "id": "lawdata-grch",
    "size": 11064,
    "sha256": "737a77b38a5d4922220fb6864d910e0cb0641c1b374309829c6256ceae7b62bd"
+  },
+  {
+   "path": "features/gesetze/data/lawdata-vwgo.txt",
+   "feature": "gesetze",
+   "type": "data",
+   "id": "lawdata-vwgo",
+   "size": 63652,
+   "sha256": "e0e7428ca46e637be3b1abe657cb73ec9bf894dfcda67a2c299693b351bdfe8d"
   },
   {
    "path": "features/gesetze/data/lawdata-vwvfg.txt",
@@ -742,15 +750,15 @@
    "path": "features/gesetze/js/450-gesetz-daten.js",
    "feature": "gesetze",
    "type": "js",
-   "size": 18540,
-   "sha256": "eed3dc583541507edd22d80fd670b6692ff263640c0eb598ea9f5042a4324d40"
+   "size": 31134,
+   "sha256": "5b546b11ca2c64847eab9f56c3b67cd7e11886223200fe7679507a079f6464b2"
   },
   {
    "path": "features/gesetze/js/460-gesetze.js",
    "feature": "gesetze",
    "type": "js",
-   "size": 78273,
-   "sha256": "387ea975ee34199b0f6cf88ca44dd74dfcb76f22d7dacb7c3307c44db3be3484"
+   "size": 78501,
+   "sha256": "bb64280d656bbce6f33d551695baf0f4b0ea5acc1b05e9ccfb6df642de40cf68"
   },
   {
    "path": "features/gesetze/js/470-erwaehnung.js",
