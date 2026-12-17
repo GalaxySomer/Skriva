@@ -1,6 +1,6 @@
 "use strict";
 
-/* ================= Gesetze: GG, VwVfG, weitere Bundesgesetze, Europarecht ================= */
+/* ================= Gesetze: GG, VwVfG, VwGO, weitere Bundesgesetze, Europarecht ================= */
 const Gesetze = (() => {
   const $ = id => document.getElementById(id);
   const META_FILE = [".mitschriften-gesetze.json"];
@@ -12,6 +12,7 @@ const Gesetze = (() => {
     { id: "vwvfg", abk: "VwVfG", name: "Verwaltungsverfahrensgesetz", kind: "de", slug: "vwvfg", embed: "lawdata-vwvfg" },
     { id: "bgb", abk: "BGB", name: "Bürgerliches Gesetzbuch", kind: "de", slug: "bgb", embed: "lawdata-bgb" },
     { id: "bbg", abk: "BBG", name: "Bundesbeamtengesetz", kind: "de", slug: "bbg_2009", embed: "lawdata-bbg" },
+    { id: "vwgo", abk: "VwGO", name: "Verwaltungsgerichtsordnung", kind: "de", slug: "vwgo", embed: "lawdata-vwgo" },
     { id: "euv", abk: "EUV", name: "Vertrag über die Europäische Union", kind: "eu", celex: "12016M/TXT" },
     { id: "aeuv", abk: "AEUV", name: "Vertrag über die Arbeitsweise der Europäischen Union", kind: "eu", celex: "12016E/TXT" },
     { id: "grch", abk: "GRCh", name: "Charta der Grundrechte der Europäischen Union", kind: "eu", celex: "12016P/TXT", embed: "lawdata-grch", fmt: "eu" }
@@ -272,8 +273,8 @@ const Gesetze = (() => {
     law.abk = (info && info.abk) || law.abk;
     law.norms.forEach((nm, i) => {
       nm.i = i;
-      nm.nat = law.id === "gg" ? GG_NAT[nm.n] || "" : "";
-      if (!nm.nat && !nm.titel && nm.n) { const kw = LAW_KEYWORDS.find(([, r]) => r === law.id + "|" + nm.n); if (kw) nm.nat = kw[0].replace(/\s*\((EU|Charta)\)$/, ""); }
+      nm.nat = law.id === "gg" ? GG_NAT[nm.n] || "" : law.id === "vwgo" ? VWGO_NAT[nm.n] || "" : "";
+      if (!nm.nat && !nm.titel && nm.n) { const kw = LAW_KEYWORDS.find(([, r]) => r === law.id + "|" + nm.n); if (kw) nm.nat = kw[0].replace(/\s*\((EU|Charta|VwGO)\)$/, ""); }
       nm.text = lexPlain(nm.html);
       nm.ftext = fold(nm.text);
       nm.ftitel = fold((nm.titel || "") + " " + (nm.nat || ""));
@@ -652,7 +653,7 @@ const Gesetze = (() => {
 
   /* ---------- Querverweise im Gesetzestext ---------- */
   const LAWNAMES = [["gg", /^(des |das |dem )?Grundgesetz(es)?\b/], ["bgb", /^(des |dem )?Bürgerlichen Gesetzbuch(s|es)?\b/], ["vwvfg", /^(des |dem )?Verwaltungsverfahrensgesetz(es)?\b/],
-    ["bbg", /^(des |dem )?Bundesbeamtengesetz(es)?\b/], ["aeuv", /^(des |dem )?Vertrag(s|es)? über die Arbeitsweise der Europäischen Union/], ["euv", /^(des |dem )?Vertrag(s|es)? über die Europäische Union/], ["grch", /^(der )?Charta der Grundrechte/]];
+    ["bbg", /^(des |dem )?Bundesbeamtengesetz(es)?\b/], ["vwgo", /^(der )?Verwaltungsgerichtsordnung\b/], ["aeuv", /^(des |dem )?Vertrag(s|es)? über die Arbeitsweise der Europäischen Union/], ["euv", /^(des |dem )?Vertrag(s|es)? über die Europäische Union/], ["grch", /^(der )?Charta der Grundrechte/]];
   const REF_RE = /(§§?|Artikels?|Art\.)\s*(\d+[a-z]?)\b((?:\s*(?:Abs\.|Absatzes|Absatz|Absätze|Absätzen)\s*(\d+[a-z]?)(?:\s*(?:bis|und|-|–)\s*\d+[a-z]?\b)?)?(?:\s*(?:Satz|Sätze|Sätzen|S\.)\s*\d+(?:\s*(?:bis|und|-|–)\s*\d+[a-z]?\b)?)?(?:\s*(?:Nr\.|Nummer|Nummern)\s*\d+[a-z]?(?:\s*(?:bis|und|-|–)\s*\d+[a-z]?\b)?)?(?:\s*(?:Buchstabe|Buchst\.)\s*[a-z]\b)?)|\b(Absatzes|Absatz|Absätze|Absätzen|Abs\.)\s*(\d+[a-z]?)\b((?:\s*(?:bis|und|-|–)\s*\d+[a-z]?\b)?(?:\s*(?:Satz|Sätze|Sätzen|S\.)\s*\d+(?:\s*(?:bis|und|-|–)\s*\d+[a-z]?\b)?)?(?:\s*(?:Nr\.|Nummer|Nummern)\s*\d+[a-z]?(?:\s*(?:bis|und|-|–)\s*\d+[a-z]?\b)?)?)/g;
   // genaue Fundstelle aus dem Verweistext: „Abs. 2 bis 4 Satz 1 Nr. 2“
   function specFromRef(t) {
@@ -986,7 +987,7 @@ const Gesetze = (() => {
       });
     }
     const upd = document.createElement("p"); upd.className = "small";
-    upd.innerHTML = "GG, VwVfG, BGB und BBG sind fest eingebaut. <button class=\"gl-upd\">⟳ Eingebaute Gesetze aktualisieren</button>";
+    upd.innerHTML = "GG, VwVfG, VwGO, BGB und BBG sind fest eingebaut. <button class=\"gl-upd\">⟳ Eingebaute Gesetze aktualisieren</button>";
     box.appendChild(upd);
     upd.querySelector(".gl-upd").onclick = async () => {
       for (const b of BUILTIN.filter(x => x.kind === "de")) {
