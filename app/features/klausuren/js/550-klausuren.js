@@ -497,7 +497,7 @@ const Klausuren = (() => {
   function copyExam(ex) {
     const n = newExam(ex.fach);
     Object.assign(n, { titel: ex.titel ? ex.titel + " (Wiederholung)" : "", dur: ex.dur, grace: ex.grace, scale: ex.scale,
-      tasks: ex.tasks.map(t => Object.assign(newTask(), { titel: t.titel, text: t.text, max: t.max, abgabe: t.abgabe })) });
+      tasks: ex.tasks.map(t => Object.assign(newTask(), { titel: t.titel, text: t.text, max: t.max, abgabe: t.abgabe === "foto" ? "foto" : "text" })) });
     // Aufgabenblatt mitkopieren
     (async () => {
       if (ex.sheet) { try { const b = await readBlob([...PHOTO_DIR, ex.id, ex.sheet.file]); n.sheet = { name: ex.sheet.name, file: await storeFile(n, new File([b], ex.sheet.name, { type: b.type }), "blatt") }; } catch (e) {} }
@@ -614,22 +614,48 @@ const Klausuren = (() => {
       sugEl.textContent = sg != null ? "Vorschlag nach Punkten: " + (ex.scale === "prozent" ? sg + " %" : ex.scale === "punkte15" ? sg + " P." : noteTxt(sg)) : "";
       sugEl.dataset.v = sg == null ? "" : String(sg);
     };
+    // Aufgaben lassen sich auch beim Bewerten anlegen, umbenennen und mit Höchstpunkten versehen,
+    // z. B. wenn die Klausur nur als PDF angehängt war. Antworten und Fotos bleiben gesperrt.
+    const hasWork = tk => !!(tk.answer && tk.answer.trim()) || tk.photos.length > 0;
     ex.tasks.forEach((tk, i) => {
       const c = el("div", "kl-card kl-task");
       const h = el("div", "kl-row kl-gh");
       const sc = el("input", "kl-pts"); sc.type = "text"; sc.inputMode = "decimal"; sc.placeholder = "–"; sc.value = tk.score == null ? "" : fmt(tk.score, 2); sc.dataset.k = "s" + tk.id;
       sc.oninput = () => { const v = num(sc.value); tk.score = v == null ? null : Math.max(0, Math.min(num(tk.max) || 0, v)); save(); upd(); };
       sc.onblur = () => { sc.value = tk.score == null ? "" : fmt(tk.score, 2); };
-      h.append(el("div", "kl-tt", (i + 1) + ". " + (tk.titel || "Aufgabe " + (i + 1))), lab("Punkte ", sc, " / " + fmt(num(tk.max) || 0, 1)));
+      const tt = el("input", "kl-tt-in"); tt.placeholder = "Aufgabe " + (i + 1); tt.value = tk.titel; tt.dataset.k = "gt" + tk.id;
+      tt.oninput = () => { tk.titel = tt.value; save(); };
+      const mx = el("input", "kl-pts"); mx.type = "text"; mx.inputMode = "decimal"; mx.value = fmt(num(tk.max) || 0, 2); mx.dataset.k = "gm" + tk.id; mx.title = "Höchstpunktzahl der Aufgabe";
+      mx.oninput = () => {
+        const v = num(mx.value); if (v == null) return;
+        tk.max = Math.max(0, v);
+        if (tk.score != null && tk.score > tk.max) { tk.score = tk.max; sc.value = fmt(tk.score, 2); }
+        save(); upd();
+      };
+      mx.onblur = () => { mx.value = fmt(num(tk.max) || 0, 2); };
+      const tools = el("span", "kl-row kl-gtools");
+      tools.append(lab("Punkte ", sc, " / ", mx),
+        btnEl("↑", "Nach oben", () => { if (!i) return; ex.tasks.splice(i - 1, 0, ex.tasks.splice(i, 1)[0]); save(); mount(); }));
+      if (!hasWork(tk)) tools.append(btnEl("✕", "Aufgabe löschen", () => {
+        if (ex.tasks.length < 2) { toastKl("Eine Aufgabe muss bleiben."); return; }
+        if ((tk.titel || tk.score != null || tk.comment) && !confirm("Aufgabe löschen?")) return;
+        ex.tasks.splice(i, 1); save(); mount();
+      }, "kl-x"));
+      h.append(el("b", "", (i + 1) + "."), tt, tools);
       c.append(h);
       if (tk.text) c.append(el("div", "kl-qtext", tk.text));
-      if (tk.abgabe === "text") c.append(el("div", "kl-answer", tk.answer || "(keine Antwort)"));
-      else photoStrip(ex, tk, c, false);
+      if (tk.abgabe === "text") { if (tk.answer || !tk.addedLate) c.append(el("div", "kl-answer", tk.answer || "(keine Antwort)")); }
+      else if (tk.abgabe === "foto") photoStrip(ex, tk, c, false);
       const cm = el("textarea", "kl-comment"); cm.rows = 1; cm.placeholder = "Anmerkung zur Bewertung (optional)"; cm.value = tk.comment || ""; cm.dataset.k = "c" + tk.id;
       cm.oninput = () => { tk.comment = cm.value; save(); };
       c.append(cm);
       root.appendChild(c);
     });
+    const addRow = el("div", "kl-row");
+    addRow.append(btnEl("＋ Aufgabe", "Weitere Aufgabe zum Bewerten anlegen, z. B. aus dem Aufgabenblatt", () => {
+      ex.tasks.push(Object.assign(newTask(), { abgabe: "keine", addedLate: true })); save(); mount();
+    }), el("span", "kl-small", "Aufgaben, Titel und Höchstpunkte kannst du hier noch anpassen. Antworten und Fotos bleiben gesperrt."));
+    root.appendChild(addRow);
     const g = el("div", "kl-card kl-gradebox");
     g.append(el("h3", "", "Gesamtbewertung"), el("div", "kl-row", null));
     const gi = el("input", "kl-gradein"); gi.type = "text"; gi.inputMode = "decimal"; gi.placeholder = ex.scale === "note" ? "z. B. 2,3" : ex.scale === "punkte15" ? "z. B. 11" : "z. B. 78";
