@@ -187,7 +187,7 @@ const Klausuren = (() => {
   const runningExam = () => set && set.exams.find(e => ["laeuft", "fotos"].includes(status(e)));
   function newExam(fach) {
     return { id: uid(), titel: "", fach: fach || set.fach || "", dur: 90, grace: 10, scale: "note", sheet: null, created: Date.now(),
-      tasks: [newTask()], startedAt: null, deadline: null, submittedAt: null, photosDone: false, gradedAt: null, grade: null, note: "", logged: false };
+      tasks: [newTask()], startedAt: null, deadline: null, submittedAt: null, photosDone: false, gradedAt: null, grade: null, solutions: [], note: "", logged: false };
   }
   function newTask() { return { id: uid(), titel: "", text: "", max: 10, abgabe: "text", answer: "", photos: [], score: null, comment: "" }; }
   // Abgabe protokollieren: Bearbeitungszeit zählt als Lernzeit im Fach
@@ -523,6 +523,39 @@ const Klausuren = (() => {
       d.append(v, btnEl("Groß anzeigen", "", () => lightbox(u, pdf)));
     } catch (e) { d.append(el("div", "kl-hint", "Aufgabenblatt nicht gefunden.")); }
   }
+  // Eigene handschriftliche Lösung als Bilder oder PDFs, auch noch beim Bewerten hochladbar
+  async function solutionView(ex, parent) {
+    if (!Array.isArray(ex.solutions)) ex.solutions = [];
+    const d = el("details", "kl-sheet"); d.open = true;
+    d.append(el("summary", "", "📝 Meine handschriftliche Lösung" + (ex.solutions.length ? " · " + ex.solutions.length : "")));
+    parent.appendChild(d);
+    const fi = el("input"); fi.type = "file"; fi.accept = "image/*,application/pdf"; fi.multiple = true; fi.hidden = true;
+    fi.onchange = async () => {
+      for (const f of [...fi.files]) {
+        try { ex.solutions.push(await storeFile(ex, f, "loesung")); } catch (e) { toastKl("Datei konnte nicht gespeichert werden: " + e.message); }
+      }
+      await saveNow(); mount();
+    };
+    const row = el("div", "kl-row");
+    row.append(fi, btnEl("📷 Lösungsblätter hochladen", "Fotos oder Scans deiner ausgefüllten Lösung", () => fi.click()),
+      el("span", "kl-small", ex.solutions.length ? "Ein Klick vergrößert." : "Noch nichts hochgeladen. Fotos oder Scans deiner ausgefüllten Lösungsblätter."));
+    d.append(row);
+    const strip = el("div", "kl-photos");
+    d.append(strip);
+    for (const name of ex.solutions) {
+      const f = el("div", "kl-ph-item");
+      try {
+        const u = await urlOf(ex, name), pdf = /\.pdf$/i.test(name);
+        if (pdf) f.append(btnEl("📄 PDF", "Anzeigen", () => lightbox(u, true)));
+        else { const im = el("img"); im.src = u; im.onclick = () => lightbox(u); f.append(im); }
+      } catch (e) { f.append(el("span", "kl-small", "fehlt")); }
+      f.append(btnEl("✕", "Lösungsblatt entfernen", async () => {
+        if (!confirm("Lösungsblatt entfernen?")) return;
+        await dropFile(ex, name); ex.solutions = ex.solutions.filter(x => x !== name); save(); mount();
+      }, "kl-x"));
+      strip.appendChild(f);
+    }
+  }
   async function photoStrip(ex, tk, parent, canEdit) {
     const strip = el("div", "kl-photos");
     parent.appendChild(strip);
@@ -603,9 +636,11 @@ const Klausuren = (() => {
     const head = el("div", "kl-card");
     const used = Math.round((writeEnd(ex) - ex.startedAt) / 60000);
     head.append(el("div", "kl-st", (ex.titel || "Probeklausur") + (ex.fach ? " · " + ex.fach : "")),
-      el("div", "kl-small", "Geschrieben am " + deDate(iso(new Date(ex.startedAt))) + ", " + hhmm(ex.startedAt) + "–" + hhmm(writeEnd(ex)) + " (" + used + " von " + ex.dur + " Min.). Antworten und Fotos sind gesperrt, bewerten kannst du jederzeit."));
+      el("div", "kl-small", "Geschrieben am " + deDate(iso(new Date(ex.startedAt))) + ", " + hhmm(ex.startedAt) + "–" + hhmm(writeEnd(ex)) + " (" + used + " von " + ex.dur + " Min.). Geschriebene Antworten sind gesperrt. Fotos deiner handschriftlichen Lösung kannst du unten noch hochladen, bewerten jederzeit."));
     root.appendChild(head);
     sheetView(ex, root);
+    const solBox = el("div"); root.appendChild(solBox);
+    solutionView(ex, solBox);
     const sumEl = el("span", "kl-sumpts");
     const sugEl = el("span", "kl-small");
     const upd = () => {
@@ -615,7 +650,7 @@ const Klausuren = (() => {
       sugEl.dataset.v = sg == null ? "" : String(sg);
     };
     // Aufgaben lassen sich auch beim Bewerten anlegen, umbenennen und mit Höchstpunkten versehen,
-    // z. B. wenn die Klausur nur als PDF angehängt war. Antworten und Fotos bleiben gesperrt.
+    // z. B. wenn die Klausur nur als PDF angehängt war. Geschriebene Antworten bleiben gesperrt.
     const hasWork = tk => !!(tk.answer && tk.answer.trim()) || tk.photos.length > 0;
     ex.tasks.forEach((tk, i) => {
       const c = el("div", "kl-card kl-task");
@@ -654,7 +689,7 @@ const Klausuren = (() => {
     const addRow = el("div", "kl-row");
     addRow.append(btnEl("＋ Aufgabe", "Weitere Aufgabe zum Bewerten anlegen, z. B. aus dem Aufgabenblatt", () => {
       ex.tasks.push(Object.assign(newTask(), { abgabe: "keine", addedLate: true })); save(); mount();
-    }), el("span", "kl-small", "Aufgaben, Titel und Höchstpunkte kannst du hier noch anpassen. Antworten und Fotos bleiben gesperrt."));
+    }), el("span", "kl-small", "Aufgaben, Titel und Höchstpunkte kannst du hier noch anpassen. Geschriebene Antworten bleiben gesperrt."));
     root.appendChild(addRow);
     const g = el("div", "kl-card kl-gradebox");
     g.append(el("h3", "", "Gesamtbewertung"), el("div", "kl-row", null));

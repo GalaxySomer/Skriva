@@ -484,7 +484,8 @@ Automatisch erzeugte Wiederholungstests gibt es nicht mehr. Alte Tests aus dem O
    - Optional hängst du ein **Aufgabenblatt** (PDF oder Bild) an. Es bleibt bis zum Start verborgen.
 3. **▶ Probeklausur starten:** Die Zeit läuft ab sofort, auch wenn du Skriva schließt. 5 Minuten vor Schluss kommt ein Hinweis. **✓ Vorzeitig abgeben** beendet früher. Ein Lern-Timer wird beim Start beendet und gespeichert.
 4. **Bewerten:** Nach der Abgabe trägst du bei jeder Aufgabe die **erreichten Punkte** und auf Wunsch eine Anmerkung ein. Skriva zeigt die Summe, den Prozentwert und einen **Vorschlag** für die Note (z. B. 50 % = 4,0, 95 % = 1,0). Die **Gesamtbewertung** bestimmst du selbst, dann **✓ Bewertung speichern**. Ändern kannst du sie jederzeit.
-   - Beim Bewerten kannst du Aufgaben noch **umbenennen**, die **Höchstpunkte** ändern, mit **＋ Aufgabe** weitere anlegen und leere Aufgaben löschen. Praktisch, wenn die Klausur nur als PDF angehängt war. Antworten und Fotos bleiben gesperrt, neue Aufgaben haben kein Antwortfeld.
+   - Beim Bewerten kannst du Aufgaben noch **umbenennen**, die **Höchstpunkte** ändern, mit **＋ Aufgabe** weitere anlegen und leere Aufgaben löschen. Praktisch, wenn die Klausur nur als PDF angehängt war. Geschriebene Antworten bleiben gesperrt, neue Aufgaben haben kein Antwortfeld.
+   - Unter **📝 Meine handschriftliche Lösung** lädst du auch beim Bewerten noch Fotos oder Scans deiner ausgefüllten Lösungsblätter hoch, z. B. wenn du die ganze Klausur auf Papier geschrieben hast.
 - **Kopie zum Wiederholen** legt dieselbe Klausur noch einmal als Entwurf an.
 - Die Bearbeitungszeit zählt als Lernzeit im Fach.
 

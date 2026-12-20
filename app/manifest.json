@@ -158,8 +158,8 @@
    "deps": [],
    "required": false,
    "version": "1.0.1",
-   "size": 68993,
-   "hash": "00cc8a83c8750758b6c3f3ab9943f9013d0d4679683719d08bbe90a76ba1a2a2"
+   "size": 71069,
+   "hash": "902a75db5010b3837098a052abca7de24d493146debdac09f6a4d8a5b7ee941f"
   },
   {
    "id": "modern",
@@ -813,8 +813,8 @@
    "path": "features/klausuren/js/550-klausuren.js",
    "feature": "klausuren",
    "type": "js",
-   "size": 59268,
-   "sha256": "a98418bfc28f284d36f8c741882608a85b41da15cd987541077b5e261ed4a3df"
+   "size": 61344,
+   "sha256": "33441d55d488f622298326826f627f8bebfe79960cbc2300a1109d5901d2f47e"
   },
   {
    "path": "core/js/560-knoepfe-druck.js",
