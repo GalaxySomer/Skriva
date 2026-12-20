@@ -163,12 +163,12 @@ const Klausuren = (() => {
     punkte15: { name: "Notenpunkte 0–15", lowBetter: false, min: 0, max: 15, table: [[95, 15], [90, 14], [85, 13], [80, 12], [75, 11], [70, 10], [65, 9], [60, 8], [55, 7], [50, 6], [45, 5], [40, 4], [33, 3], [27, 2], [20, 1], [0, 0]] },
     prozent: { name: "Prozent", lowBetter: false, min: 0, max: 100, table: null }
   };
-  const noteTxt = x => x.toFixed(1).replace(".", ",");
-  const gradeTxt = ex => ex.grade == null ? "–" : ex.scale === "prozent" ? fmt(ex.grade, 0) + " %" : ex.scale === "punkte15" ? fmt(ex.grade, 0) + " P." : noteTxt(ex.grade);
+  const noteTxt = x => (Math.abs(x * 10 - Math.round(x * 10)) < 1e-9 ? x.toFixed(1) : String(Math.round(x * 100) / 100)).replace(".", ",");
+  const gradeTxt = ex => ex.grade == null ? "–" : ex.scale === "prozent" ? fmt(ex.grade, 2) + " %" : ex.scale === "punkte15" ? fmt(ex.grade, 2) + " P." : noteTxt(ex.grade);
   function suggest(ex, pct) {
     const S = SCALES[ex.scale] || SCALES.note;
     if (pct == null) return null;
-    if (!S.table) return Math.round(pct);
+    if (!S.table) return Math.round(pct * 100) / 100;
     return S.table.find(([p]) => pct >= p)[1];
   }
   const maxPts = ex => ex.tasks.reduce((a, t) => a + (num(t.max) || 0), 0);
@@ -187,7 +187,7 @@ const Klausuren = (() => {
   const runningExam = () => set && set.exams.find(e => ["laeuft", "fotos"].includes(status(e)));
   function newExam(fach) {
     return { id: uid(), titel: "", fach: fach || set.fach || "", dur: 90, grace: 10, scale: "note", sheet: null, created: Date.now(),
-      tasks: [newTask()], startedAt: null, deadline: null, submittedAt: null, photosDone: false, gradedAt: null, grade: null, note: "", logged: false };
+      tasks: [newTask()], startedAt: null, deadline: null, submittedAt: null, photosDone: false, gradedAt: null, grade: null, solutions: [], note: "", logged: false };
   }
   function newTask() { return { id: uid(), titel: "", text: "", max: 10, abgabe: "text", answer: "", photos: [], score: null, comment: "" }; }
   // Abgabe protokollieren: Bearbeitungszeit zählt als Lernzeit im Fach
@@ -402,11 +402,11 @@ const Klausuren = (() => {
         const s = status(ex), r = el("div", "kl-exam s-" + s);
         const body = el("div", "kl-body");
         body.append(el("div", "kl-tt", (ex.titel || "Probeklausur ohne Titel")), el("div", "kl-sub",
-          [ex.fach || NOFACH, ex.dur + " Min.", ex.tasks.length + " Aufgabe(n), " + fmt(maxPts(ex), 1) + " Punkte", ex.startedAt ? "geschrieben am " + deDate(iso(new Date(ex.startedAt))) : ""].filter(Boolean).join(" · ")));
+          [ex.fach || NOFACH, ex.dur + " Min.", ex.tasks.length + " Aufgabe(n), " + fmt(maxPts(ex), 2) + " Punkte", ex.startedAt ? "geschrieben am " + deDate(iso(new Date(ex.startedAt))) : ""].filter(Boolean).join(" · ")));
         const chip = el("span", "kl-chip c-" + s, STATUS[s][1] + " " + STATUS[s][0]);
         if (s === "laeuft") { chip.dataset.klExamLeft = ex.id; }
         const right = el("div", "kl-right");
-        if (s === "bewertet") right.append(el("span", "kl-grade", gradeTxt(ex)), el("span", "kl-small", pctOf(ex) != null ? fmt(pctOf(ex), 0) + " %" : ""));
+        if (s === "bewertet") right.append(el("span", "kl-grade", gradeTxt(ex)), el("span", "kl-small", pctOf(ex) != null ? fmt(pctOf(ex), 2) + " %" : ""));
         right.append(chip);
         r.append(body, right);
         r.onclick = () => { openId = ex.id; editMode = false; mount(); };
@@ -460,8 +460,8 @@ const Klausuren = (() => {
       const h = el("div", "kl-row");
       const tt = el("input", "kl-tt-in"); tt.placeholder = "Aufgabe " + (i + 1); tt.value = tk.titel; tt.dataset.k = "t" + tk.id;
       tt.oninput = () => { tk.titel = tt.value; save(); };
-      const mx = el("input"); mx.type = "number"; mx.min = 0; mx.step = .5; mx.value = tk.max; mx.className = "kl-pts";
-      mx.onchange = () => { tk.max = Math.max(0, num(mx.value) || 0); save(); };
+      const mx = el("input"); mx.type = "text"; mx.inputMode = "decimal"; mx.value = fmt(num(tk.max) || 0, 2); mx.className = "kl-pts"; mx.title = "Kommazahlen wie 2,5 gehen auch";
+      mx.onchange = () => { tk.max = Math.max(0, num(mx.value) || 0); mx.value = fmt(tk.max, 2); save(); mount(); };
       const ab = el("select");
       ab.append(new Option("im Programm schreiben (wird gesperrt)", "text"), new Option("auf Papier, Foto hochladen", "foto"));
       ab.value = tk.abgabe; ab.onchange = () => { tk.abgabe = ab.value; save(); };
@@ -474,7 +474,7 @@ const Klausuren = (() => {
       tl.append(r);
     });
     tl.append(el("div", "kl-row", null));
-    tl.lastChild.append(btnEl("＋ Aufgabe", "", () => { ex.tasks.push(newTask()); save(); mount(); }), el("span", "kl-small", "Gesamt: " + fmt(maxPts(ex), 1) + " Punkte"));
+    tl.lastChild.append(btnEl("＋ Aufgabe", "", () => { ex.tasks.push(newTask()); save(); mount(); }), el("span", "kl-small", "Gesamt: " + fmt(maxPts(ex), 2) + " Punkte"));
     root.appendChild(tl);
 
     const go = el("div", "kl-card kl-startbox");
@@ -497,7 +497,7 @@ const Klausuren = (() => {
   function copyExam(ex) {
     const n = newExam(ex.fach);
     Object.assign(n, { titel: ex.titel ? ex.titel + " (Wiederholung)" : "", dur: ex.dur, grace: ex.grace, scale: ex.scale,
-      tasks: ex.tasks.map(t => Object.assign(newTask(), { titel: t.titel, text: t.text, max: t.max, abgabe: t.abgabe })) });
+      tasks: ex.tasks.map(t => Object.assign(newTask(), { titel: t.titel, text: t.text, max: t.max, abgabe: t.abgabe === "foto" ? "foto" : "text" })) });
     // Aufgabenblatt mitkopieren
     (async () => {
       if (ex.sheet) { try { const b = await readBlob([...PHOTO_DIR, ex.id, ex.sheet.file]); n.sheet = { name: ex.sheet.name, file: await storeFile(n, new File([b], ex.sheet.name, { type: b.type }), "blatt") }; } catch (e) {} }
@@ -522,6 +522,39 @@ const Klausuren = (() => {
       if (!pdf) v.onclick = () => lightbox(u);
       d.append(v, btnEl("Groß anzeigen", "", () => lightbox(u, pdf)));
     } catch (e) { d.append(el("div", "kl-hint", "Aufgabenblatt nicht gefunden.")); }
+  }
+  // Eigene handschriftliche Lösung als Bilder oder PDFs, auch noch beim Bewerten hochladbar
+  async function solutionView(ex, parent) {
+    if (!Array.isArray(ex.solutions)) ex.solutions = [];
+    const d = el("details", "kl-sheet"); d.open = true;
+    d.append(el("summary", "", "📝 Meine handschriftliche Lösung" + (ex.solutions.length ? " · " + ex.solutions.length : "")));
+    parent.appendChild(d);
+    const fi = el("input"); fi.type = "file"; fi.accept = "image/*,application/pdf"; fi.multiple = true; fi.hidden = true;
+    fi.onchange = async () => {
+      for (const f of [...fi.files]) {
+        try { ex.solutions.push(await storeFile(ex, f, "loesung")); } catch (e) { toastKl("Datei konnte nicht gespeichert werden: " + e.message); }
+      }
+      await saveNow(); mount();
+    };
+    const row = el("div", "kl-row");
+    row.append(fi, btnEl("📷 Lösungsblätter hochladen", "Fotos oder Scans deiner ausgefüllten Lösung", () => fi.click()),
+      el("span", "kl-small", ex.solutions.length ? "Ein Klick vergrößert." : "Noch nichts hochgeladen. Fotos oder Scans deiner ausgefüllten Lösungsblätter."));
+    d.append(row);
+    const strip = el("div", "kl-photos");
+    d.append(strip);
+    for (const name of ex.solutions) {
+      const f = el("div", "kl-ph-item");
+      try {
+        const u = await urlOf(ex, name), pdf = /\.pdf$/i.test(name);
+        if (pdf) f.append(btnEl("📄 PDF", "Anzeigen", () => lightbox(u, true)));
+        else { const im = el("img"); im.src = u; im.onclick = () => lightbox(u); f.append(im); }
+      } catch (e) { f.append(el("span", "kl-small", "fehlt")); }
+      f.append(btnEl("✕", "Lösungsblatt entfernen", async () => {
+        if (!confirm("Lösungsblatt entfernen?")) return;
+        await dropFile(ex, name); ex.solutions = ex.solutions.filter(x => x !== name); save(); mount();
+      }, "kl-x"));
+      strip.appendChild(f);
+    }
   }
   async function photoStrip(ex, tk, parent, canEdit) {
     const strip = el("div", "kl-photos");
@@ -564,7 +597,7 @@ const Klausuren = (() => {
     sheetView(ex, root);
     ex.tasks.forEach((tk, i) => {
       const c = el("div", "kl-card kl-task");
-      c.append(el("div", "kl-tt", (i + 1) + ". " + (tk.titel || "Aufgabe " + (i + 1)) + "  ·  " + fmt(num(tk.max) || 0, 1) + " P."));
+      c.append(el("div", "kl-tt", (i + 1) + ". " + (tk.titel || "Aufgabe " + (i + 1)) + "  ·  " + fmt(num(tk.max) || 0, 2) + " P."));
       if (tk.text) c.append(el("div", "kl-qtext", tk.text));
       if (tk.abgabe === "text") {
         const ta = el("textarea", "kl-ans"); ta.value = tk.answer; ta.rows = 8; ta.dataset.k = "a" + tk.id; ta.spellcheck = false;
@@ -603,45 +636,73 @@ const Klausuren = (() => {
     const head = el("div", "kl-card");
     const used = Math.round((writeEnd(ex) - ex.startedAt) / 60000);
     head.append(el("div", "kl-st", (ex.titel || "Probeklausur") + (ex.fach ? " · " + ex.fach : "")),
-      el("div", "kl-small", "Geschrieben am " + deDate(iso(new Date(ex.startedAt))) + ", " + hhmm(ex.startedAt) + "–" + hhmm(writeEnd(ex)) + " (" + used + " von " + ex.dur + " Min.). Antworten und Fotos sind gesperrt, bewerten kannst du jederzeit."));
+      el("div", "kl-small", "Geschrieben am " + deDate(iso(new Date(ex.startedAt))) + ", " + hhmm(ex.startedAt) + "–" + hhmm(writeEnd(ex)) + " (" + used + " von " + ex.dur + " Min.). Geschriebene Antworten sind gesperrt. Fotos deiner handschriftlichen Lösung kannst du unten noch hochladen, bewerten jederzeit."));
     root.appendChild(head);
     sheetView(ex, root);
+    const solBox = el("div"); root.appendChild(solBox);
+    solutionView(ex, solBox);
     const sumEl = el("span", "kl-sumpts");
     const sugEl = el("span", "kl-small");
     const upd = () => {
       const p = pctOf(ex), sg = suggest(ex, p);
-      sumEl.textContent = fmt(gotPts(ex), 1) + " / " + fmt(maxPts(ex), 1) + " Punkte" + (p != null ? " · " + fmt(p, 0) + " %" : "");
-      sugEl.textContent = sg != null ? "Vorschlag nach Punkten: " + (ex.scale === "prozent" ? sg + " %" : ex.scale === "punkte15" ? sg + " P." : noteTxt(sg)) : "";
+      sumEl.textContent = fmt(gotPts(ex), 2) + " / " + fmt(maxPts(ex), 2) + " Punkte" + (p != null ? " · " + fmt(p, 2) + " %" : "");
+      sugEl.textContent = sg != null ? "Vorschlag nach Punkten: " + (ex.scale === "prozent" ? fmt(sg, 2) + " %" : ex.scale === "punkte15" ? fmt(sg, 2) + " P." : noteTxt(sg)) : "";
       sugEl.dataset.v = sg == null ? "" : String(sg);
     };
+    // Aufgaben lassen sich auch beim Bewerten anlegen, umbenennen und mit Höchstpunkten versehen,
+    // z. B. wenn die Klausur nur als PDF angehängt war. Geschriebene Antworten bleiben gesperrt.
+    const hasWork = tk => !!(tk.answer && tk.answer.trim()) || tk.photos.length > 0;
     ex.tasks.forEach((tk, i) => {
       const c = el("div", "kl-card kl-task");
       const h = el("div", "kl-row kl-gh");
       const sc = el("input", "kl-pts"); sc.type = "text"; sc.inputMode = "decimal"; sc.placeholder = "–"; sc.value = tk.score == null ? "" : fmt(tk.score, 2); sc.dataset.k = "s" + tk.id;
       sc.oninput = () => { const v = num(sc.value); tk.score = v == null ? null : Math.max(0, Math.min(num(tk.max) || 0, v)); save(); upd(); };
       sc.onblur = () => { sc.value = tk.score == null ? "" : fmt(tk.score, 2); };
-      h.append(el("div", "kl-tt", (i + 1) + ". " + (tk.titel || "Aufgabe " + (i + 1))), lab("Punkte ", sc, " / " + fmt(num(tk.max) || 0, 1)));
+      const tt = el("input", "kl-tt-in"); tt.placeholder = "Aufgabe " + (i + 1); tt.value = tk.titel; tt.dataset.k = "gt" + tk.id;
+      tt.oninput = () => { tk.titel = tt.value; save(); };
+      const mx = el("input", "kl-pts"); mx.type = "text"; mx.inputMode = "decimal"; mx.value = fmt(num(tk.max) || 0, 2); mx.dataset.k = "gm" + tk.id; mx.title = "Höchstpunktzahl der Aufgabe";
+      mx.oninput = () => {
+        const v = num(mx.value); if (v == null) return;
+        tk.max = Math.max(0, v);
+        if (tk.score != null && tk.score > tk.max) { tk.score = tk.max; sc.value = fmt(tk.score, 2); }
+        save(); upd();
+      };
+      mx.onblur = () => { mx.value = fmt(num(tk.max) || 0, 2); };
+      const tools = el("span", "kl-row kl-gtools");
+      tools.append(lab("Punkte ", sc, " / ", mx),
+        btnEl("↑", "Nach oben", () => { if (!i) return; ex.tasks.splice(i - 1, 0, ex.tasks.splice(i, 1)[0]); save(); mount(); }));
+      if (!hasWork(tk)) tools.append(btnEl("✕", "Aufgabe löschen", () => {
+        if (ex.tasks.length < 2) { toastKl("Eine Aufgabe muss bleiben."); return; }
+        if ((tk.titel || tk.score != null || tk.comment) && !confirm("Aufgabe löschen?")) return;
+        ex.tasks.splice(i, 1); save(); mount();
+      }, "kl-x"));
+      h.append(el("b", "", (i + 1) + "."), tt, tools);
       c.append(h);
       if (tk.text) c.append(el("div", "kl-qtext", tk.text));
-      if (tk.abgabe === "text") c.append(el("div", "kl-answer", tk.answer || "(keine Antwort)"));
-      else photoStrip(ex, tk, c, false);
+      if (tk.abgabe === "text") { if (tk.answer || !tk.addedLate) c.append(el("div", "kl-answer", tk.answer || "(keine Antwort)")); }
+      else if (tk.abgabe === "foto") photoStrip(ex, tk, c, false);
       const cm = el("textarea", "kl-comment"); cm.rows = 1; cm.placeholder = "Anmerkung zur Bewertung (optional)"; cm.value = tk.comment || ""; cm.dataset.k = "c" + tk.id;
       cm.oninput = () => { tk.comment = cm.value; save(); };
       c.append(cm);
       root.appendChild(c);
     });
+    const addRow = el("div", "kl-row");
+    addRow.append(btnEl("＋ Aufgabe", "Weitere Aufgabe zum Bewerten anlegen, z. B. aus dem Aufgabenblatt", () => {
+      ex.tasks.push(Object.assign(newTask(), { abgabe: "keine", addedLate: true })); save(); mount();
+    }), el("span", "kl-small", "Aufgaben, Titel und Höchstpunkte kannst du hier noch anpassen. Geschriebene Antworten bleiben gesperrt."));
+    root.appendChild(addRow);
     const g = el("div", "kl-card kl-gradebox");
     g.append(el("h3", "", "Gesamtbewertung"), el("div", "kl-row", null));
-    const gi = el("input", "kl-gradein"); gi.type = "text"; gi.inputMode = "decimal"; gi.placeholder = ex.scale === "note" ? "z. B. 2,3" : ex.scale === "punkte15" ? "z. B. 11" : "z. B. 78";
-    gi.value = ex.grade == null ? "" : ex.scale === "note" ? noteTxt(ex.grade) : fmt(ex.grade, 0); gi.dataset.k = "grade";
+    const gi = el("input", "kl-gradein"); gi.type = "text"; gi.inputMode = "decimal"; gi.placeholder = ex.scale === "note" ? "z. B. 2,3" : ex.scale === "punkte15" ? "z. B. 11,5" : "z. B. 40,15";
+    gi.value = ex.grade == null ? "" : ex.scale === "note" ? noteTxt(ex.grade) : fmt(ex.grade, 2); gi.dataset.k = "grade";
     const nt = el("textarea", "kl-comment"); nt.rows = 2; nt.placeholder = "Notiz: Was lief gut, was übst du noch?"; nt.value = ex.note || ""; nt.dataset.k = "note";
     nt.oninput = () => { ex.note = nt.value; save(); };
-    g.lastChild.append(sumEl, lab(S.name + " ", gi), btnEl("Vorschlag übernehmen", "Note aus den Punkten übernehmen", () => { if (sugEl.dataset.v) gi.value = ex.scale === "note" ? noteTxt(+sugEl.dataset.v) : fmt(+sugEl.dataset.v, 0); }), sugEl);
+    g.lastChild.append(sumEl, lab(S.name + " ", gi), btnEl("Vorschlag übernehmen", "Note aus den Punkten übernehmen", () => { if (sugEl.dataset.v) gi.value = ex.scale === "note" ? noteTxt(+sugEl.dataset.v) : fmt(+sugEl.dataset.v, 2); }), sugEl);
     g.append(nt, el("div", "kl-row", null));
     g.lastChild.append(btnEl(ex.gradedAt ? "✓ Bewertung aktualisieren" : "✓ Bewertung speichern", "Kommt in die Statistik", async () => {
       const v = num(gi.value);
       if (v == null || v < S.min || v > S.max) { alert("Bitte eine Gesamtbewertung zwischen " + fmt(S.min, 0) + " und " + fmt(S.max, 0) + " eingeben."); gi.focus(); return; }
-      ex.grade = v; ex.gradedAt = Date.now(); await saveNow(); toastKl("Bewertung gespeichert."); mount();
+      ex.grade = Math.round(v * 100) / 100; ex.gradedAt = Date.now(); await saveNow(); toastKl("Bewertung gespeichert."); mount();
     }, "primary"), btnEl("Kopie zum Wiederholen", "Gleiche Aufgaben als neue Probeklausur", () => copyExam(ex)), btnEl("Löschen", "", () => deleteExam(ex), "kl-danger"));
     root.appendChild(g);
     upd();
@@ -723,8 +784,8 @@ const Klausuren = (() => {
       const avgP = pcts.length ? pcts.reduce((a, x) => a + x, 0) / pcts.length : null;
       const cell = (txt, cls) => { const td = el("td", cls || "", txt); tr.appendChild(td); return td; };
       cell(f); cell(String(list.length));
-      cell(sc === "prozent" ? fmt(avg, 0) + " %" : sc === "punkte15" ? fmt(avg, 1) + " P." : noteTxt(avg));
-      cell(gradeTxt(best)); cell(gradeTxt(list[list.length - 1])); cell(avgP == null ? "–" : fmt(avgP, 0) + " %");
+      cell(sc === "prozent" ? fmt(avg, 2) + " %" : sc === "punkte15" ? fmt(avg, 2) + " P." : noteTxt(avg));
+      cell(gradeTxt(best)); cell(gradeTxt(list[list.length - 1])); cell(avgP == null ? "–" : fmt(avgP, 2) + " %");
       cell("").appendChild(spark(list));
       tb.appendChild(tr);
     });
@@ -734,7 +795,7 @@ const Klausuren = (() => {
     graded.slice().reverse().forEach(e => {
       const li = el("li", "kl-click");
       li.append(el("span", "kl-ld", deDate(iso(new Date(e.startedAt)))), el("span", "kl-lf", (e.fach || NOFACH) + " · " + (e.titel || "Probeklausur")),
-        el("span", "kl-lm", gradeTxt(e) + (pctOf(e) != null ? " · " + fmt(pctOf(e), 0) + " %" : "")));
+        el("span", "kl-lm", gradeTxt(e) + (pctOf(e) != null ? " · " + fmt(pctOf(e), 2) + " %" : "")));
       li.onclick = () => { tab = "klausuren"; lsSet("skriva-kl-tab", tab); openId = e.id; mount(); };
       ul.appendChild(li);
     });

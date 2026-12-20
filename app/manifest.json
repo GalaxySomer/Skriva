@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "app": "Skriva",
- "version": "2.9.2",
+ "version": "2.9.3",
  "date": "2026-12-20",
  "repo": "GalaxySomer/Skriva",
  "branch": "main",
@@ -157,9 +157,9 @@
    "desc": "Lern-Timer mit Fach-Auswahl (Lernblöcke mit Pausen oder Stoppuhr), Probeklausuren mit fester Bearbeitungszeit: Antworten im Programm werden danach gesperrt, Papier-Lösungen als Foto hochgeladen. Danach selbst bewerten und Note eintragen. Alles in einer Statistik je Fach.",
    "deps": [],
    "required": false,
-   "version": "1.0.0",
-   "size": 66926,
-   "hash": "4a1372b2ef4ae712f89072354823e486e77cad329e5cfd35b55b3b4238b7a740"
+   "version": "1.0.1",
+   "size": 71308,
+   "hash": "8717c7d15666bbf1797d55100d0fb1ffcfbc2db830c843a811d08d95787d696e"
   },
   {
    "id": "modern",
@@ -302,8 +302,8 @@
    "path": "features/klausuren/css/215-klausuren.css",
    "feature": "klausuren",
    "type": "css",
-   "size": 9631,
-   "sha256": "afe7ca2d716ad715b5211579d833222c25cae0fa4e4af367ff03af5d1bd5e66c"
+   "size": 9725,
+   "sha256": "57689f992998817aff62faa2f20ad80b9a17514288a10ec75b34fc196cb96d52"
   },
   {
    "path": "core/css/220-dialoge.css",
@@ -813,8 +813,8 @@
    "path": "features/klausuren/js/550-klausuren.js",
    "feature": "klausuren",
    "type": "js",
-   "size": 57295,
-   "sha256": "73dc75e82beb12fe8076fc74e5b95b0d116701325eec9292269f62a02b370ef5"
+   "size": 61583,
+   "sha256": "86256ba815f6d74ed7b6728277468d6c484d3b7d8b846ffb453c6446596bea63"
   },
   {
    "path": "core/js/560-knoepfe-druck.js",
