@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "app": "Skriva",
- "version": "2.9.1",
- "date": "2026-12-17",
+ "version": "2.9.2",
+ "date": "2026-12-20",
  "repo": "GalaxySomer/Skriva",
  "branch": "main",
  "hub": {
@@ -194,9 +194,9 @@
    "desc": "Freiwillig: ein KI-Chat (Claude oder ChatGPT, eigener API-Schlüssel im HUB). Du wählst, was die KI darf: nur chatten, die Mitschrift ansehen, sie bearbeiten oder alle Dateien im Ordner. Mit Bearbeitungszugriff fügt sie Texte, Formeln, Tabellen, Erklärungsboxen, Python- und Assembler-Blöcke, Koordinatensysteme und Diagramme ein, ändert und formatiert sie und legt neue Mitschriften an. Jede Änderung lässt sich rückgängig machen.",
    "deps": [],
    "required": false,
-   "version": "1.0.0",
-   "size": 58689,
-   "hash": "af25f5d76835cd89734b01a05595cd5b1a9633a98d7b0bd10b2ecb56638b101f"
+   "version": "1.0.1",
+   "size": 61685,
+   "hash": "b27fcdf92b7048a9cb00b83bc758b1cbd8d8f0e0e1640bbb0338415f224b2543"
   }
  ],
  "files": [
@@ -855,8 +855,8 @@
    "path": "features/ki/js/800-ki.js",
    "feature": "ki",
    "type": "js",
-   "size": 33302,
-   "sha256": "9b26fd39b389d95091f181a09a2caf8ddc8f9db327b246803f33beb424285b39"
+   "size": 36298,
+   "sha256": "b50797e7e70ee5bb7b97f67f54afa7dc3478a8ad33f72e70828ec0a6207d4fd3"
   },
   {
    "path": "features/ki/js/810-ki-skriva.js",
